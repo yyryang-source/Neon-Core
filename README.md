@@ -1,16 +1,28 @@
-# Neon Core — Tactical Survival V8.0
+# Neon Core — Tactical Survival V9.0
 
 An offline, browser-based tactical combat prototype for ECS 179. Survive three, five, seven or endless enemy waves by managing hull, energy and focus. Each enemy announces its next move; select an action, inspect its forecast, and choose a persistent upgrade after each victory. No external assets or runtime dependencies.
 
+## V9 — Flight Deck release candidate
+
+[Open Arena](arena.html) or download the standalone [arena-play.html](arena-play.html). The original tactical modes remain available from [index.html](index.html).
+
+- Three weapons (Rail cannon, Repeater, Siege cannon), three hull types (Standard, Recon, Aegis), and weapon/armor rarity upgrades through Epic. Gear changes projectile behavior, movement or damage mitigation. The training mission always uses standard gear.
+- **Continue checkpoint** restores the most recently checkpointed wave start: seed, position, hull, equipment, enemies, counters and RNG. A checkpoint is written when launching and after each upgrade. **Save & return** leaves that checkpoint intact; abandoning or reaching a terminal result clears it. It does not save mid-wave progress. Browser storage must be available.
+- Coarse-pointer devices expose dual touch pads and dash/EMP buttons. Standard gamepad mapping: sticks move/aim, RT/X fire, A/LB dash, B/RB EMP, Start pause. D-pad up/down and A navigate/activate menu buttons; settings selectors still use native browser controls.
+- Original synthesized ambient soundtrack (opt-in), improved procedural arena and ship rendering, and local victory/kill records. No external asset or audio dependencies.
+- [Release evaluation](docs/v9-release-evaluation.md), [unit log](docs/v9-test-results.txt), [browser log](docs/v9-browser-results.txt), [release tests](tests/release.test.js), [browser checks](tests/release_browser_check.py).
+
+Run `node --test tests/*.test.js`, `python scripts/build-standalone.py --check`, and the browser checks in `tests/*browser_check.py`. Regenerate the standalone file with `python scripts/build-standalone.py` after changing its sources.
+
 ## Flight Deck (V8)
 
-The real-time Arena now opens on a frozen launch menu with a campaign, four wave drills (waves 2–5), tutorial, controls and settings. Each drill starts with fresh hull and continues through the final boss. Escape pauses, or returns from a submenu; exiting a live mission requires confirmation. Settings (camera, audio, camera shake) use validated local storage when available and respect reduced-motion preferences. Victory and defeat panels report waves cleared, eliminations, time, accuracy, hull and seed. Restart uses the selected mission and seed. No run checkpoint saves or touch/gamepad controls yet.
+The real-time Arena now opens on a frozen launch menu with a campaign, four wave drills (waves 2–5), tutorial, controls and settings. Each drill starts with fresh hull and continues through the final boss. Escape pauses, or returns from a submenu; exiting a live mission requires confirmation. Settings (camera, audio, camera shake) use validated local storage when available and respect reduced-motion preferences. Victory and defeat panels report waves cleared, eliminations, time, accuracy, hull and seed. Restart uses the selected mission and seed. At the V8 release these were not yet implemented; V9 adds them.
 
 Evidence: [menu state and preference model](src/arena-menu.js), [Arena interface](src/arena-ui.js), [menu tests](tests/menu.test.js), [browser checks](tests/menu_browser_check.py), [evaluation](docs/v8-menu-evaluation.md), [unit results](docs/v8-test-results.txt), [browser results](docs/v8-browser-results.txt).
 
 ## Flight Training (V7)
 
-Choose **Start tutorial** on the Arena launch screen, or **Tutorial** in the header at any time. Seven guided exercises teach movement to a visible beacon, projectile hits, dash displacement, EMP, changing camera mode, fighting a moving scout, and choosing an upgrade. Progress advances only after the simulated objective succeeds. Retry step resets the current exercise; Skip tutorial or Start mission creates a fresh mission using the selected seed. Training progress and upgrades never carry into the campaign. Desktop keyboard and mouse are required.
+Choose **Start tutorial** on the Arena launch screen, or **Tutorial** in the header at any time. Seven guided exercises teach movement to a visible beacon, projectile hits, dash displacement, EMP, changing camera mode, fighting a moving scout, and choosing an upgrade. Progress advances only after the simulated objective succeeds. Retry step resets the current exercise; Skip tutorial or Start mission creates a fresh mission using the selected seed. Training progress and upgrades never carry into the campaign. V9 also adds touch and standard-gamepad gameplay input.
 
 Evidence: [tutorial controller](src/arena-tutorial.js), [tutorial unit tests](tests/tutorial.test.js), [browser walkthrough](tests/tutorial_browser_check.py), [evaluation](docs/v7-tutorial-evaluation.md), [unit results](docs/v7-test-results.txt), [browser results](docs/v7-browser-results.txt).
 
@@ -22,7 +34,7 @@ Evidence: [tutorial controller](src/arena-tutorial.js), [tutorial unit tests](te
 - 120 Hz fixed-step simulation, acceleration/deceleration, diagonal normalization, collision sliding, dash immunity, projectile pool and line of sight.
 - Four cameras: aim lead, smooth follow, dead zone, overview; dynamic dash zoom, defeat zoom, boundary clamping and optional shake. A minimap shows hostiles and obstacles.
 - Seeded layouts and five waves: scouts, hunters, ranged gunners and a two-phase boss with a telegraphed radial attack. Shared obstacle-aware BFS navigation, retreat/strafe, patrol/chase and separation behavior.
-- Three upgrade choices, hit particles, damage numbers, optional synthesized audio, pause/resume, restart, and reduced-motion handling. Desktop keyboard/mouse controls; no dedicated touch controls yet.
+- Three upgrade choices, hit particles, damage numbers, optional synthesized audio, pause/resume, restart, and reduced-motion handling. V6 initially supported desktop keyboard and mouse only; see V9 for additional input modes.
 
 Evidence: [engine](src/arena-engine.js), [camera and UI](src/arena-ui.js), [arena unit tests](tests/arena.test.js), [solver](tests/arena_solver.js), [browser checks](tests/arena_browser_check.py), [evaluation](docs/v6-arena-evaluation.md), [test results](docs/v6-test-results.txt), [browser results](docs/v6-browser-results.txt).
 
@@ -86,3 +98,5 @@ For V6 Arena run `node --test tests/arena.test.js`, `node tests/arena_solver.js`
 V7 adds guided training with the same AI-assisted development provenance. Verify with `node --test tests/*.test.js` and `python tests/tutorial_browser_check.py`.
 
 V8 continues the AI-assisted prototype; verify with `node --test tests/*.test.js` and `python tests/menu_browser_check.py`. Settings persistence was tested through a controlled storage adapter; real deployed-origin persistence and human usability remain unverified.
+
+V9 continues the AI-assisted prototype. Human usability, physical-controller compatibility, deployed-origin storage and external CI results must be evaluated separately.

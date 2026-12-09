@@ -3,10 +3,10 @@
 const {Arena,W,H}=typeof module!=='undefined'?require('./arena-engine.js'):root.ArenaEngine;
 const X=W/2,Y=H/2;
 const LESSONS=Object.freeze([
- {title:'Flight controls',detail:'Hold D or Right Arrow to fly into the gold beacon. WASD / arrows move in all directions.'},
- {title:'Aim and fire',detail:'Point your mouse at the pink training drone and click or hold F. Land a hit, not just a shot.'},
- {title:'Dash and evade',detail:'Hold D and press Shift. Travel at least 70 units during the dash. The blue ring indicates brief invulnerability.'},
- {title:'EMP pulse',detail:'Press Space near the training drone. EMP damages nearby targets and removes hostile projectiles.'},
+ {title:'Flight controls',detail:'Hold D or Right Arrow to fly into the gold beacon. WASD / arrows, touch MOVE pad, or left gamepad stick move in all directions.'},
+ {title:'Aim and fire',detail:'Point your mouse at the pink training drone and click or hold F. Touch AIM / FIRE or right stick + RT also work. Land a hit, not just a shot.'},
+ {title:'Dash and evade',detail:'Move right and use Shift, touch Dash, or A/LB. Travel at least 70 units during the dash. The blue ring indicates brief invulnerability.'},
+ {title:'EMP pulse',detail:'Use Space, touch EMP, or B/RB near the training drone. EMP damages nearby targets and removes hostile projectiles.'},
  {title:'Camera controls',detail:'Change the Camera selector to Aim lead, Dead zone or Overview. Smooth follow is the starting camera.'},
  {title:'Live combat',detail:'Defeat the moving scout using your movement, shots, dash or EMP. Retry if your hull runs out.'},
  {title:'Upgrade your ship',detail:'Choose one of the three real upgrade cards. Upgrades carry between mission waves.'}

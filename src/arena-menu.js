@@ -14,8 +14,8 @@ class MenuState{
  home(){this.screen='home';}
  pause(){if(this.screen==='play')this.screen='pause';}
  resume(){if(this.screen==='pause')this.screen='play';}
- open(screen){if(!['settings','missions','controls'].includes(screen)||!['home','pause'].includes(this.screen))return false;this.returnScreen=this.screen;this.screen=screen;return true;}
- back(){if(['settings','missions','controls'].includes(this.screen))this.screen=this.returnScreen;else if(this.screen==='confirm')this.screen=this.confirmReturn;}
+ open(screen){if(!['settings','missions','controls','loadout'].includes(screen)||!['home','pause'].includes(this.screen))return false;this.returnScreen=this.screen;this.screen=screen;return true;}
+ back(){if(['settings','missions','controls','loadout'].includes(this.screen))this.screen=this.returnScreen;else if(this.screen==='confirm')this.screen=this.confirmReturn;}
  confirm(){if(!['play','pause'].includes(this.screen))return false;this.confirmReturn=this.screen==='play'?'pause':this.screen;this.screen='confirm';return true;}
  get frozen(){return this.screen!=='play';}
 }
