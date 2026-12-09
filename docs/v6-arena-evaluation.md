@@ -1,0 +1,11 @@
+# Arena Ops — V6 technical evaluation
+
+Arena is a separate real-time mode. The original tactical rules, replay versions and 63 tests remain unchanged. The new simulation uses a fixed 120 Hz timestep with a 100 ms frame clamp (long tab stalls are intentionally not simulated in full). Movement accelerates toward normalized input; dash uses a fixed direction and short invulnerability window. Axis-separated swept substeps prevent crossing obstacles and permit sliding. A shared reverse BFS flow field is recomputed periodically, with direct line-of-sight shortcuts and separation steering. A bounded bullet pool avoids unlimited projectile allocation. Enemy behaviors include patrol, pursuit, ranged strafing/retreat, and a boss radial barrage with an advance warning and denser phase-two pattern.
+
+## Camera and input
+
+The camera updates independently of simulation with exponential smoothing, map clamping, optional aim lead, dead zone, follow and full-map overview modes. Dash zooms out; defeat zooms in. Shake is presentation only and can be disabled. Cursor coordinates map into world space; short action-key presses are latched until a simulation step. Pause and blur clear held input. Unit tests compare simulation at 30/60/120 FPS, test wall avoidance, camera bounds and coordinate conversion. The browser test observes the player marker's movement and verifies real input, cooldown, pause and camera selection.
+
+## Evaluation and limitations
+
+The deterministic bot uses navigation, line of sight, strafing, firing, EMP and upgrades without changing player or enemy state directly. Three seeds complete all five waves and kill 23 enemies; see `v6-routes.jsonl`. This demonstrates reachable victory, not human difficulty balance. The 22 new tests plus 63 prior tests pass. Five browser acceptance suites pass using headless Chromium; the V5 storage test uses a shim. The arena browser test exercises actual controls but does not complete a full five-wave browser victory. No human playtesting, touch controls, controller support, online multiplayer or deployment validation. The arena upgrade system is separate from V5 equipment and achievements. This is an AI-assisted prototype; personal competency claims must identify actual student changes and evaluation.

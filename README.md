@@ -1,8 +1,20 @@
-# Neon Core — Tactical Survival V5.0
+# Neon Core — Tactical Survival V6.0
 
 An offline, browser-based tactical combat prototype for ECS 179. Survive three, five, seven or endless enemy waves by managing hull, energy and focus. Each enemy announces its next move; select an action, inspect its forecast, and choose a persistent upgrade after each victory. No external assets or runtime dependencies.
 
-## Play
+## Real-time Arena Ops (V6)
+
+[Open Arena](arena.html) or download [arena-play.html](arena-play.html) for a self-contained desktop browser game. This is a separate real-time mode; the seven tactical modes remain unchanged.
+
+- WASD / arrow keys move; mouse aims; left mouse / F fires; Shift dashes; Space EMP; Esc pauses. Launch from the initial overlay. Choose one persistent upgrade between waves.
+- 120 Hz fixed-step simulation, acceleration/deceleration, diagonal normalization, collision sliding, dash immunity, projectile pool and line of sight.
+- Four cameras: aim lead, smooth follow, dead zone, overview; dynamic dash zoom, defeat zoom, boundary clamping and optional shake. A minimap shows hostiles and obstacles.
+- Seeded layouts and five waves: scouts, hunters, ranged gunners and a two-phase boss with a telegraphed radial attack. Shared obstacle-aware BFS navigation, retreat/strafe, patrol/chase and separation behavior.
+- Three upgrade choices, hit particles, damage numbers, optional synthesized audio, pause/resume, restart, and reduced-motion handling. Desktop keyboard/mouse controls; no dedicated touch controls yet.
+
+Evidence: [engine](src/arena-engine.js), [camera and UI](src/arena-ui.js), [arena unit tests](tests/arena.test.js), [solver](tests/arena_solver.js), [browser checks](tests/arena_browser_check.py), [evaluation](docs/v6-arena-evaluation.md), [test results](docs/v6-test-results.txt), [browser results](docs/v6-browser-results.txt).
+
+## Play (tactical modes)
 
 Open `index.html` in a modern browser, or download the self-contained [play.html](play.html). Keys 1–7 perform actions; 1–3 select upgrades; R restarts. Changing difficulty restarts the mission. In Rogue/Endless, enter a seed or choose New sector for a fresh run. Hover or keyboard-focus an enabled action to see the full forecast; each enabled action also shows its projected hull and energy, including on touch devices. Training, Standard and Expert retain the V2 rules. Adaptive adds an opponent that reacts to repeated actions. The four original modes are deterministic. Strikes and successful blocks build focus; Overdrive consumes three focus for 14 damage. The final boss changes its attack pattern at half health, starting on the following turn.
 
@@ -56,3 +68,5 @@ See [technical evaluation](docs/evaluation.md), [claim worksheet](docs/claim-wor
 ## Authorship
 
 The V1–V5 prototype, documentation and automated tests were developed with ChatGPT assistance. The reported tests were actually executed in the generation environment; they are not evidence of independent student authorship or human playtesting. Review course AI rules, make and evaluate your own changes, and disclose assistance accurately before making any individual claim. No competency grade is guaranteed.
+
+For V6 Arena run `node --test tests/arena.test.js`, `node tests/arena_solver.js`, and `python tests/arena_browser_check.py` with Playwright and Chromium installed. V6 is AI-assisted development, like the previous prototypes; automated results do not establish independent student authorship.
