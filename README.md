@@ -72,7 +72,7 @@ Open `index.html` in a modern browser, or download the self-contained [play.html
 - Shared pure transaction resolver for accurate forecasts and committed turns, preserving announced enemy intent even when the boss crosses its phase threshold mid-turn.
 - Keyboard controls, visible focus indicators, touch-visible forecasts, responsive layout and reduced-motion support.
 
-## Evidence map
+## Additional technical documentation (not formal claims)
 
 | Candidate competency | Inspect | Evaluation |
 | --- | --- | --- |
@@ -109,424 +109,109 @@ The release is feature-frozen. RC2 fixes narrow-screen overflow reported by GitH
 
 ### Yourui Yang (yyryang-source)
 
-**What project or work is this claim based on?**
+**Project:** Neon Core — self-directed gameplay programming project.
 
-These claims are based on Neon Core, my separate ECS 179 game project, not Recall or Fall. The project includes seven tactical survival modes and a five-wave real-time Arena campaign. I directed the project toward real-time player movement, camera control, practical beginner training, a complete gameplay flow, and a feature freeze focused on refining existing mechanics.
+**Submission type:** [New Competency Claim](https://forms.gle/kNXhtijZwd2YC8CT9).
 
-The four detailed core sections below are proposed Mastered assessment targets; the complete twelve-competency portfolio follows the course rubric. The implementation and automated evaluation provide technical evidence for review; they do not establish that I independently authored the systems or have already achieved the requested levels. My own decisions and the assistance received are distinguished below.
-
-The evidence is pinned to the verified RC2 code revision `38ae7ce95841cd112e6239658f1d75a1acf42468`. [Final GitHub Actions results](https://github.com/yyryang-source/Neon-Core/actions/runs/48252626810): 115/115 unit tests, 10/10 browser checks, 42 responsive mode/viewport combinations, both standalone build checks, and actual HTTP-origin checkpoint restoration passed.
-
-
-### Complete competency profile — all twelve assessed competencies
-
-This is the complete evidence portfolio for Neon Core as a standalone project. The [ECS 179 official competency rubric](https://github.com/dr-jam/GameplayProgramming#assessed-competencies) defines twelve assessed competencies in three domains. Its self-directed-work allowance is one to three claims, subject to instructional-team approval. The twelve entries below document the entire competency profile; they are not twelve simultaneous formal submissions. Suggested formal submission candidates, once personal evidence is established and the instructor approves the project, are Game Systems, System Interrelations, and Interaction Loops. Other entries are available as supporting documentation or alternatives.
-
-| Domain | Competency | Evidence / assessment target |
-| --- | --- | --- |
-| Software Engineering | Engine Usage | Browser-engine experience only; Godot criterion not established |
-| Software Engineering | Design Patterns | Mastered target; personal application still to demonstrate |
-| Software Engineering | Debugging and Testing | Developed target; personal diagnosis still to demonstrate |
-| Software Engineering | Code Standards and Review | Developed target; independent review still to demonstrate |
-| Software Engineering | Versioning and Team Development | Individual Git evidence; team coordination not established |
-| Design | Game Systems | Mastered target; personal application still to demonstrate |
-| Design | System Interrelations | Mastered target; personal application still to demonstrate |
-| Design | Game Design Reasoning | Developed target; personal design analysis still to demonstrate |
-| Design | Design Context | Developed target; personal contextual evaluation still to demonstrate |
-| User Experience | Interaction Design | Mastered target; personal design evaluation still to demonstrate |
-| User Experience | Interaction Loops | Mastered target; personal application still to demonstrate |
-| User Experience | Evaluation and Iteration | Technical iteration evidence; human play evaluation still to demonstrate |
-
-The assessment targets are proposed levels, not verified grades. All entries use the actual RC2 implementation and distinguish my recorded project-direction decisions from AI-assisted technical implementation and testing.
+This portfolio contains three proposed claims, within the 1–3 claim limit for self-directed work in the [ECS 179 syllabus](https://github.com/dr-jam/GameplayProgramming#competency-claims). Instructional-team approval of project scope has not been documented. The proposed levels below are Developed, subject to my personal demonstration of the cited work and instructor assessment; they are not awarded levels or a representation that the software tests alone establish individual competency. The evidence is pinned to the verified RC2 revision.
 
 ---
 
-#### Game Systems — Mastered (assessment target)
+#### Game Systems — Developed (proposed)
 
 **Where can we examine your work?**
 
-- [Arena movement, collision and navigation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L6-L14)
-- [Real-time combat, equipment, enemies and progression](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L18-L41)
-- [Tactical action, enemy and module definitions](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/actions.js#L3-L30)
-- [Movement, physics, enemy behavior and complete campaign tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/arena.test.js#L4-L23)
-- [Weapon, armor and rarity regression tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/release.test.js#L6-L9)
-- [Arena technical evaluation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v6-arena-evaluation.md) and [Release evaluation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v9-release-evaluation.md)
+- [Arena movement, obstacle collision and navigation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L6-L14)
+- [Real-time combat, equipment and wave progression](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L18-L41)
+- [Movement, physics and complete campaign tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/arena.test.js#L4-L23)
+- [Weapon and armor behavior tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/release.test.js#L6-L9)
 
 **What did you do, and why does it demonstrate this competency at the level you're claiming?**
 
-The original tactical game had resource management, enemy intentions, upgrades and turn-based attacks, but lacked spatial combat and direct movement. I identified this gap and requested a real-time Arena with free movement and camera controls while retaining the existing tactical modes. The Arena provides a distinct gameplay system where movement, positioning, combat, enemy AI and progression interact continuously.
+I identified that the initial turn-based game lacked direct player movement and camera control, and requested an independent real-time Arena while preserving the tactical modes. This presents a distinct gameplay programming problem: movement, positioning, collision, aiming, enemy behavior, combat and progression must operate continuously instead of resolving discrete turns.
 
-Movement uses acceleration, deceleration and normalized directional input. The simulation advances at a fixed 120 Hz step, making its behavior independent of ordinary rendering-rate changes. Collision movement is subdivided and resolved along separate axes, allowing sliding along obstacles and preventing dash-speed wall crossing. The combat system integrates projectile damage, dash immunity, EMP, cooldowns and weapon-dependent firing behavior. A shared breadth-first navigation field supports enemies moving around obstacles, while scouts, hunters, gunners and the Titan have different combat behaviors. The final Boss telegraphs attacks and increases its barrage in the second phase.
+The Arena implementation normalizes directional input, uses acceleration and deceleration, and updates gameplay at a fixed 120 Hz simulation step. Collision movement is subdivided and resolved by axis to allow sliding along obstacles without crossing walls during a dash. Shooting, dash immunity, EMP and enemy navigation use the same simulation state. Weapon profiles change actual projectile behavior and firing cadence, while armor changes hull, mobility and damage mitigation. Upgrade choices persist across waves.
 
-The three weapons and three hull types create different tradeoffs between damage, firing cadence, speed and survivability. Persistent upgrades give players choices between immediate combat performance and later progression. The tactical modes offer another set of resource, enemy behavior, equipment and reward systems, including seeded encounters and branching events.
-
-The technical design favors a fixed-step simulation over directly applying variable frame times. The former simplifies reproducible movement and collision verification at the expense of managing an accumulator. Obstacle-aware navigation is more involved than direct pursuit, but supports a spatial combat system in which walls have meaningful gameplay consequences.
+The fixed-step approach makes movement more reproducible across rendering rates than a direct variable-frame-time implementation. The obstacle-aware navigation field allows enemies to approach the player around walls rather than relying exclusively on straight-line pursuit.
 
 **How was the work evaluated?**
 
-Automated tests compare movement at 30, 60 and 120 FPS, verify diagonal normalization, dash immunity, collision sliding, projectile impacts, enemy navigation, Boss telegraphing and terminal states. The automated campaign solver completed five waves and eliminated 23 enemies at each of three seeds (179, 42 and 123). Equipment tests verify actual damage, projectile velocity, firing cooldown and armor mitigation instead of merely checking displayed labels. These results establish functional mechanics and reachable campaign victories. They do not establish equal balance across all nine loadouts; comparative human playtesting remains necessary.
+The automated tests compare movement at 30, 60 and 120 FPS, check diagonal normalization, wall collision, dash cooldown and immunity, projectile impacts, enemy navigation and weapon/armor behavior. Automated play completed the five-wave campaign at seeds 179, 42 and 123, with 23 enemies eliminated in each run. The evidence verifies the adapted gameplay system, but does not establish that every equipment combination is equally balanced.
 
 **What was your individual contribution?**
 
-I requested the independent game, identified the missing player movement and camera systems, and directed the development toward a playable real-time mode alongside the original game. I also set the final scope restriction: improve existing functionality rather than add new modes. The algorithms, implementation details and automated experiments were assisted work; I have not yet documented a separately authored combat modification or personal balance experiment.
+I specified the change from a purely tactical prototype to a game with direct movement and camera control, required existing gameplay to remain available, and later directed the project to stop expanding features and concentrate on refinement.
 
-**What assistance did you receive?**
+**What assistance did you receive, and what did you personally verify or change?**
 
-ChatGPT assisted with the design and implementation of the mechanics, navigation, loadouts, solver, regression tests and documentation. My understanding, independent modifications and personal evaluation must be assessed separately from generated implementation evidence.
+ChatGPT designed and implemented the simulation, mechanics and tests and executed the automated checks. My recorded contribution is the gameplay direction and scope decisions above. A separate personally executed test, code modification and technical explanation have not yet been documented. Before submitting this proposed Developed claim, I need to demonstrate a specific adaptation myself (for example, adjust an existing weapon or movement parameter, predict its effect, run a focused test and record the actual result and commit).
 
 ---
 
-#### System Interrelations — Mastered (assessment target)
+#### System Interrelations — Developed (proposed)
 
 **Where can we examine your work?**
 
-- [Shared transaction resolver and combat ordering](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/game.js#L23-L42)
-- [Preview, committed actions, progression and replay](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/game.js#L43-L65)
-- [Checkpoint capture, validation, restoration and storage](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-persistence.js#L5-L18)
-- [Training state isolation and progression](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-tutorial.js#L15-L40)
-- [Checkpoint round-trip, invalid data and storage failure tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/release.test.js#L10-L15)
-- [Actual HTTP browser persistence test](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/hosted_browser_check.py)
-- [Tactical state regression tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/game.test.js)
+- [Checkpoint capture, validation and restoration](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-persistence.js#L5-L18)
+- [Checkpoint round-trip, malformed data and exclusion tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/release.test.js#L10-L15)
+- [Actual HTTP-origin storage reload test](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/hosted_browser_check.py)
+- [Release evaluation and checkpoint tradeoffs](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v9-release-evaluation.md)
+- [Successful RC2 GitHub Actions run](https://github.com/yyryang-source/Neon-Core/actions/runs/48252626810)
 
 **What did you do, and why does it demonstrate this competency at the level you're claiming?**
 
-The game must coordinate player input, resource costs, enemy intentions, damage, progression, UI feedback and persistence without producing contradictory state. The tactical mode solves this by using a shared pure resolver for both action forecasts and committed actions. The resolver checks legality, applies costs and effects, accounts for armor, handles lethal damage, and resolves the previously announced enemy response when appropriate. The preview does not mutate the live game, and a destroyed enemy cannot retaliate. Reward selection and replay also respect valid state transitions.
+The real-time game introduces dependencies between wave progression, equipment, player health, enemy placement, random-number state and persistence. A checkpoint must restore these related values consistently instead of simply saving a wave number.
 
-Arena has a related challenge: restoring a mission while preserving the relationships between its map seed, equipment, hull, enemies, wave progression and random-number state. The checkpoint records these values at the beginning of a wave and validates them before reconstructing the simulation. Navigation is recomputed during restoration. Practice and terminal states are excluded from campaign checkpoints. Finishing or abandoning the mission clears the checkpoint.
+The implementation saves at stable wave boundaries, records the mission, seed, player, loadout, enemies, counters and RNG state, validates the data, then reconstructs the simulation and its navigation field. It rejects invalid states rather than partially applying them. Training sessions and completed or abandoned missions are handled separately from active campaign saves.
 
-An arbitrary-frame save would need to preserve transient projectiles, input events, visual effects and more time-dependent state. The wave-boundary approach instead chooses a stable transition between progression and combat. This reduces the complexity of restoring consistent gameplay, but the player loses progress within the current wave when returning to the saved checkpoint. That limitation is explicitly documented.
-
-The tutorial is also isolated from the campaign. A training upgrade or retry cannot change the formal mission loadout. Menu and pause states freeze the simulation while the interface owns interaction. These boundaries prevent unrelated subsystems from accidentally changing campaign progress.
+An arbitrary-frame save would need to capture transient projectiles, input events and additional time-dependent simulation state. A wave-boundary checkpoint avoids those dependencies and provides a reproducible recovery point, at the cost of losing progress within the current wave. The game communicates that limitation.
 
 **How was the work evaluated?**
 
-Tactical tests verify forecast/commit equivalence, illegal-action rejection, lethal-hit ordering and persistent upgrades. Checkpoint tests verify exact round trips, deterministic subsequent simulation, invalid version and value rejection, storage failures, and training/terminal exclusion. The final GitHub CI additionally loaded the actual modular pages over HTTP and verified native localStorage across a reload, including the restored seed and loadout. This is stronger than simulated storage alone, although the public hosting environment and physical devices remain separate acceptance gates.
+Regression tests check checkpoint round trips, the deterministic next simulation step, gear and seed restoration, invalid versions and values, unavailable storage, and exclusion of tutorial and terminal states. The final CI additionally navigated the actual modular game pages over HTTP, reloaded the browser with native localStorage and confirmed that the correct seed and loadout were restored. This is direct evidence of persistence interacting with mission state rather than just testing isolated serialization functions.
 
 **What was your individual contribution?**
 
-I requested that the standalone game have an appropriate tutorial, complete gameplay flow and final regression-focused refinement. My scope decisions required existing gameplay to be preserved while these systems were integrated. I have not yet recorded an independently implemented state-boundary change or personally reproduced the checkpoint experiment.
+I requested completion of the existing gameplay and its supporting systems and set the final feature-freeze requirement. The checkpoint boundary and validation details were proposed and implemented with assistance, not independently selected or implemented by me.
 
-**What assistance did you receive?**
+**What assistance did you receive, and what did you personally verify or change?**
 
-ChatGPT implemented the transaction resolver, progression boundaries, checkpoint validation, storage integration and automated tests. It also investigated CI failures and documented the results.
-
----
-
-#### Design Patterns — Mastered (assessment target)
-
-**Where can we examine your work?**
-
-- [Command-like action objects and Strategy-style enemy policies](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/actions.js#L3-L18)
-- [Shared transaction path and legality checks](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/game.js#L23-L42)
-- [Observer subscriptions, snapshots and replay](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/game.js#L43-L65)
-- [Bounded projectile Object Pool](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L15)
-- [Projectile lifecycle and simulation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L28-L41)
-- [Camera policies and screen-to-world transformation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L43-L45)
-- [Pool reuse regression](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/arena.test.js#L13) and [Camera regression tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/arena.test.js#L21-L22)
-- [Observer and resolver tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/game.test.js)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The project uses design patterns to address distinct gameplay programming problems rather than adding abstractions solely for their own sake.
-
-Tactical actions are represented by objects containing their cost, conditions and behavior. This is a command-like dispatch structure, not a full undoable Command implementation. The same transaction path handles actions coming from UI controls, keyboard input, forecast calculations or replay. This avoids duplicating combat rules in event handlers.
-
-Enemy intent is selected through a Strategy-style table. Different enemy behaviors can use different policies while sharing a common interface. The UI displays the resulting intent rather than implementing every enemy's behavior. The Game class also uses Observer-style notifications: subscribers receive isolated snapshots after successful state changes. This reduces the coupling between rendering and the live combat state.
-
-Arena introduces a bounded Object Pool for short-lived projectiles. Objects are reused after expiration or collision instead of continuously extending the projectile collection. The pool rejects a spawn when capacity is exhausted rather than overwriting an active projectile. The tradeoff is a finite capacity; a direct benchmark against an allocation-based approach has not yet established a measured performance improvement.
-
-Camera behavior is encapsulated in a component with smooth follow, aim lead, dead zone and overview policies. The screen-to-world transformation connects aiming to the camera position and zoom. These are selected policies within one component, rather than four separate Strategy classes.
-
-**How was the work evaluated?**
-
-Tactical regression tests verify observer notifications, unsubscribe behavior, isolation of returned snapshots, illegal-action rejection and consistency between forecasts and committed actions. Replay tests exercise accepted commands and malformed records. Arena tests verify projectile pool exhaustion, reuse of an existing object, clearing, camera smoothing, dead zone, lookahead, overview, clamping, zoom and coordinate transformation. This demonstrates functional pattern application and identifies architectural tradeoffs, but an independent extension or comparison remains necessary to support my own Mastered-level judgment.
-
-**What was your individual contribution?**
-
-I required the original gameplay to remain available when the real-time game was added and requested regression-focused refinement after feature completion. The specific patterns and architectural decisions above were implemented with assistance; I have not recorded an independently implemented pattern extension or performance comparison.
-
-**What assistance did you receive?**
-
-ChatGPT proposed and implemented the action dispatch, enemy policies, observer interface, projectile pooling and camera component. It also created and executed the associated regression tests.
+ChatGPT implemented checkpoint persistence, validation, restoration and automated tests, and checked CI. I have not yet documented a personally reproduced checkpoint test or an independently authored change to the system. Before submitting this proposed Developed claim, I need to reproduce a save/reload scenario, explain which state must persist and why, and record a specific verified adaptation or diagnosis of an existing boundary condition.
 
 ---
 
-#### Interaction Loops — Mastered (assessment target)
+#### Interaction Loops — Developed (proposed)
 
 **Where can we examine your work?**
 
-- [Tactical action forecasts and feedback interface](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/ui.js)
-- [Seeded encounters, equipment, talents and branching choices](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/campaign.js#L5-L42)
-- [Seven practical tutorial exercises and completion logic](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-tutorial.js#L15-L40)
-- [Arena HUD, menu flow and combat feedback](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L8-L24)
-- [Tutorial negative cases and full exercise progression](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/tutorial.test.js#L7-L15)
-- [Tutorial browser walkthrough](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/tutorial_browser_check.py)
-- [Menu, pause and result browser tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/menu_browser_check.py)
-- [Tutorial design evaluation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v7-tutorial-evaluation.md) and [Final release acceptance](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/final-acceptance.md)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The tactical mode establishes a repeated decision loop: observe enemy intent, inspect the action forecast, commit a decision, observe its consequences and adapt. Focus gained through strikes or successful blocks enables Overdrive. Adaptive enemies respond to repeated player actions, encouraging variation. Between encounters, rewards, talents, equipment and event decisions create a longer progression loop that changes the player's options in subsequent combat.
-
-The Arena provides a real-time loop based on movement, aiming, reading enemy warnings, firing, dodging, receiving feedback and adjusting position. Health, cooldown indicators, damage numbers, minimap information, audio and combat effects communicate the consequences of player actions. Between waves the player chooses an upgrade that affects the next encounter. Victory and defeat screens summarize the run and offer a direct return to gameplay.
-
-I specifically requested new-player instruction rather than leaving the player to discover every control unaided. The seven-stage Flight Training tutorial teaches movement to a beacon, real projectile contact, actual dash displacement, EMP, camera selection, live combat and an upgrade choice. Progress depends on successful simulated objectives, not only a keypress. Shooting in the wrong direction does not complete the firing lesson, and ordinary walking does not satisfy the dash objective. Retry reconstructs the current exercise, while Skip or completion starts a fresh mission.
-
-A static control list is useful as a reference but cannot confirm that the player successfully performed a mechanic. Practical lessons create a feedback loop before the player faces more demanding combat. The tradeoff is additional onboarding time, which the retry and skip options address. The tactical forecast toggle also allows comparison between explicit outcome information and intent-only decision-making.
-
-**How was the work evaluated?**
-
-The tutorial tests cover wrong-direction firing, attempts to bypass a lesson, dash displacement, EMP requirements, camera gating, retry after defeat and upgrade completion. The complete automated walkthrough advances through all seven exercises using actual simulation. Browser checks cover tutorial completion, retry, skip, menu transitions, pausing, settings, forecasts, rewards and campaign completion. The responsive regression also verifies 42 tactical mode and viewport combinations with no horizontal overflow.
-
-These checks establish that the functional feedback and progression loops work. They do not prove that human beginners understand the tutorial or enjoy the difficulty curve. A personal playthrough and comparison of player misunderstandings, completion times and feedback would provide stronger evidence of independent design judgment.
-
-**What was your individual contribution?**
-
-I identified the need for direct player controls, requested a practical new-player tutorial, and directed the project to finish the existing game flow rather than expand indefinitely. I have not yet recorded a personally conducted usability comparison or independently implemented a change based on human playtest findings.
-
-**What assistance did you receive?**
-
-ChatGPT implemented the guided training, gameplay feedback, menus, visual effects and automated walkthroughs, and prepared their technical evidence.
-
-
----
-
-#### Engine Usage — browser-engine evidence (Godot criterion not established)
-
-**Where can we examine your work?**
-
-- [Canvas rendering, resizing and input integration](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L1-L7)
-- [Fixed-step simulation and camera](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L32-L45)
-- [Main Arena rendering loop](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L20-L24)
-- [Standalone HTML generation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/scripts/build-standalone.py#L1-L14)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-Neon Core uses HTML5 Canvas, browser input events, requestAnimationFrame, browser audio, and local storage rather than Godot. The simulation and rendering are separated so gameplay can be tested without the browser. The camera translates screen coordinates to world coordinates, the display adapts to canvas size and device pixel ratio, and the simulation uses a fixed update step instead of making the rules depend directly on rendering cadence. The standalone builder embeds CSS and JavaScript to create offline-playable files.
-
-**How was the work evaluated?**
-
-Arena tests compare fixed-step results at multiple simulated frame rates and verify camera conversion, movement and collision. Browser tests exercise rendering, input and navigation; the build check verifies both standalone pages. These demonstrate practical use of browser gameplay infrastructure. However, the course specifically defines Engine Usage in terms of Godot architecture and services, so this project alone does not establish that competency.
-
-**What was your individual contribution?**
-
-I requested a playable real-time mode, movement and camera behavior. I did not independently implement the browser engine or demonstrate Godot architecture in this project. My separate Godot coursework should be used for a Godot-specific claim.
-
-**What assistance did you receive?**
-
-ChatGPT implemented the browser engine integration and tests.
-
----
-
-#### Debugging and Testing — Developed (assessment target)
-
-**Where can we examine your work?**
-
-- [Initial failing CI run](https://github.com/yyryang-source/Neon-Core/actions/runs/48251765480)
-- [RC2 mobile overflow and build verification fix](https://github.com/yyryang-source/Neon-Core/commit/38ae7ce95841cd112e6239658f1d75a1acf42468)
-- [42 responsive regression cases](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/layout_browser_check.py#L6-L31)
-- [Real HTTP storage and navigation check](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/hosted_browser_check.py)
-- [Final acceptance report](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/final-acceptance.md)
-- [Successful RC2 CI run](https://github.com/yyryang-source/Neon-Core/actions/runs/48252626810)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The release workflow exposed a real defect that the earlier local checks had not detected: at a 390-pixel viewport, the tactical document overflowed horizontally on the CI browser. The fix addressed flexible layout sizing and wrapping instead of hiding the failure or deleting the assertion. The new regression exercises every tactical mode at six viewport widths. A second verification issue was that the local environment blocked HTTP navigation; the actual native-storage test was kept as a CI requirement rather than treating a mocked storage adapter as equivalent.
-
-**How was the work evaluated?**
-
-The initial workflow passed the Node tests and then failed at the browser width assertion. RC2 retained the existing browser assertion, added the responsive matrix, checked both standalone builds and ran the native HTTP persistence test. The second CI run passed 115 unit tests and ten browser checks. The before/after CI records are direct evidence of systematic defect reproduction and regression prevention. The automated diagnosis was assisted; a personal reproduction and explanation are necessary to establish my own level.
-
-**What was your individual contribution?**
-
-I directed development to stop adding functionality and focus on improving the existing release. I have not personally documented reproduction, diagnosis or correction of this CI failure.
-
-**What assistance did you receive?**
-
-ChatGPT retrieved the failure logs, diagnosed the layout problem, implemented the fix, extended regression coverage and checked the successful CI run.
-
----
-
-#### Code Standards and Review — Developed (assessment target)
-
-**Where can we examine your work?**
-
-- [Menu state model and validated preferences](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-menu.js#L2-L20)
-- [Input normalization module](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-input.js#L2-L5)
-- [Checkpoint validation and storage interface](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-persistence.js#L5-L18)
-- [Deterministic standalone builder](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/scripts/build-standalone.py#L1-L14)
-- [CI verification configuration](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/.github/workflows/verify.yml)
-- [Release regression tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/release.test.js)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The existing design separates simulation, input, menu state, persistence, tutorial and presentation so that responsibilities can be inspected and tested without launching a full game. Explicit legality checks and normalized settings establish predictable interfaces. The standalone builder defines a reproducible source of truth, and CI rejects generated HTML that differs from its source. The final review scope was restricted to an observed defect and verification improvements, preserving existing gameplay rules rather than performing unrelated refactors.
-
-**How was the work evaluated?**
-
-The menu and release suites cover invalid transitions, bad settings, malformed checkpoints and input boundaries. Both generated HTML files match their sources, and the full RC2 CI passes. These checks establish behavioral consistency, not a complete style audit. Several JavaScript modules use dense long lines; no independent peer review, lint baseline or comprehensive readability assessment is documented.
-
-**What was your individual contribution?**
-
-I specified that refinement should preserve existing features and avoid unnecessary expansion. I have not recorded my own line-by-line code review or independently applied a style correction.
-
-**What assistance did you receive?**
-
-ChatGPT organized the modules, implemented validation and build checks, and performed the assisted release review.
-
----
-
-#### Versioning and Team Development — individual Git evidence (team criterion not established)
-
-**Where can we examine your work?**
-
-- [Neon Core commit history](https://github.com/yyryang-source/Neon-Core/commits/main/)
-- [V6 Arena release](https://github.com/yyryang-source/Neon-Core/commit/c581f0ab5755f98107c79c5242fe1970f623c806)
-- [V7 Flight Training](https://github.com/yyryang-source/Neon-Core/commit/b7f8d20fa5dc1309495f7fb49632a4c66028236b)
-- [V9 release](https://github.com/yyryang-source/Neon-Core/commit/827af777ba2ce171e4c7c643eec1b098c661df16)
-- [RC2 defect correction](https://github.com/yyryang-source/Neon-Core/commit/38ae7ce95841cd112e6239658f1d75a1acf42468)
-- [Successful RC2 CI run](https://github.com/yyryang-source/Neon-Core/actions/runs/48252626810)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The solo project uses a public Git repository and incremental releases to preserve a traceable development history. Major milestones separate the real-time Arena, training, menu flow, equipment and checkpoint improvements. The final candidate is pinned to a verified code revision, making the evidence reproducible even if README documentation changes later. The first failed CI run is preserved rather than rewritten, and its corrective commit can be compared with the previous release.
-
-**How was the work evaluated?**
-
-The repository history and the two CI runs establish traceable releases and regression-oriented versioning. They do not establish an actual team review, merge negotiation, peer communication or coordinated multi-person development. The course combines Git with explicit team process, so the individual project is supporting evidence only; team-related evidence belongs in the separate group project.
-
-**What was your individual contribution?**
-
-I created the public Neon Core repository and requested iterative development and final feature freeze. GitHub actions and code commits were carried out with assistance. This is a solo project, not a team coordination claim.
-
-**What assistance did you receive?**
-
-ChatGPT performed GitHub commits, version verification, CI configuration and release documentation.
-
----
-
-#### Game Design Reasoning — Developed (assessment target)
-
-**Where can we examine your work?**
-
-- [Tactical action and enemy behavior rules](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/actions.js#L3-L30)
-- [Seeded encounters and reward alternatives](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/campaign.js#L5-L42)
-- [Arena loadout and combat rules](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L18-L41)
-- [Rogue Sector evaluation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v5-evaluation.md)
-- [Loadout and release tradeoffs](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v9-release-evaluation.md)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The two game styles expose different decisions. Tactical combat emphasizes visible enemy intent, resource tradeoffs and action selection; Arena emphasizes timing, position and aiming. A useful design analysis is the Mechanics–Dynamics–Aesthetics relationship: energy costs, cooldowns, armor and upgrade rules are mechanics; resource conservation, dodging and build selection are resulting dynamics; tension, tactical confidence and mastery are intended player experiences rather than measured outcomes. Loadout differences provide tradeoffs instead of a single strictly superior stat profile. Seeded encounters allow repeatable comparison, and story choices influence later encounters rather than acting only as decoration.
-
-**How was the work evaluated?**
-
-Automated route checks show that multiple modes and builds are reachable. Weapon tests show that the declared profiles change actual combat behavior. These are technical observations, not evidence that the intended aesthetics are experienced by players. A personal design critique comparing at least two loadouts or the forecast-on/off experience would be needed to justify revisions using design theory.
-
-**What was your individual contribution?**
-
-I requested improvements to actual gameplay, player controls and onboarding, then chose refinement over indefinite feature expansion. The design analysis above is an assisted explanation of the existing rules, not a documented personal design-theory experiment.
-
-**What assistance did you receive?**
-
-ChatGPT proposed the mechanics, wrote the implementation and evaluation, and produced automated route evidence.
-
----
-
-#### Design Context — Developed (assessment target)
-
-**Where can we examine your work?**
-
-- [Browser controls, touch support and gamepad mapping](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L3-L7)
-- [Analog input and control priority](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-input.js#L2-L5)
-- [Mission and camera settings](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-menu.js#L2-L20)
-- [Responsive viewport acceptance](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/layout_browser_check.py)
-- [Release scope and hardware limitations](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v9-release-evaluation.md)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The project combines turn-based tactical survival with a top-down action-arena format. The former offers deliberative information and discrete commands; the latter requires real-time movement and aiming. The browser platform was chosen for straightforward distribution without external game assets. Keyboard and mouse, touch controls and standard-mapped gamepads provide platform-specific interaction paths. Reduced-motion and audio preferences are relevant to user comfort, while the responsive layout attempts to keep actions accessible at different viewport sizes.
-
-**How was the work evaluated?**
-
-Browser checks establish that the desktop controls, responsive layouts, simulated touch actions and mocked controller mapping work in the tested environment. The 42-case matrix checks seven tactical modes at six viewport widths. Actual phone multi-touch, physical controllers, accessibility feedback and a historical/genre comparison by the student remain unverified. The project does not claim that simulated inputs establish universal platform usability.
-
-**What was your individual contribution?**
-
-I requested a playable independent game, real-time controls and beginner onboarding. I have not recorded an independent platform study, genre comparison or user-context evaluation.
-
-**What assistance did you receive?**
-
-ChatGPT implemented the platform adaptation and tests and prepared this contextual analysis.
-
----
-
-#### Interaction Design — Mastered (assessment target)
-
-**Where can we examine your work?**
-
-- [Seven practical tutorial objectives](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-tutorial.js#L15-L40)
-- [Keyboard, pointer and buffered input](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L3-L7)
-- [HUD, menu and visual feedback](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L8-L24)
-- [Camera policies](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L43-L45)
-- [Tutorial tests](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/tutorial.test.js#L7-L15)
-- [Menu browser acceptance](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/menu_browser_check.py)
+- [Practical tutorial objectives and completion conditions](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-tutorial.js#L15-L40)
+- [Arena HUD, reward and feedback flow](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L8-L24)
+- [Tutorial negative cases and complete progression test](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/tutorial.test.js#L7-L15)
+- [Seven-lesson browser walkthrough](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/tutorial_browser_check.py)
 - [Tutorial evaluation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v7-tutorial-evaluation.md)
 
 **What did you do, and why does it demonstrate this competency at the level you're claiming?**
 
-The problem is making movement, aiming, dash, EMP and upgrades legible to a new player. The game presents a practical tutorial, visible objective beacons, progress, explicit retry and skip controls, HUD indicators and feedback from actual simulation results. A successful shot must hit a target, and the dash lesson requires displacement rather than a keypress. Four camera policies provide different relationships between the player and the visible environment. Input normalization, cooldown indicators, hit particles and sound communicate action and consequence. The menu freezes combat during settings or pause so the interface does not punish a player for reading instructions.
+I explicitly requested new-player teaching so the game would introduce its existing mechanics rather than leave players to discover every control without assistance. The seven-step tutorial creates repeated cycles of instruction, player action, simulation response and progression. It teaches movement to a beacon, projectile contact, dash displacement, EMP, camera selection, live combat and upgrade selection.
+
+The tutorial uses actual gameplay outcomes as completion conditions. A shot must hit the target, walking alone cannot complete the dash exercise, and the player must make an upgrade choice before finishing. Retry rebuilds the current exercise, while skipping or finishing training starts a fresh campaign. This connects the learning loop to the main Arena loop of action, enemy response, feedback, reward and subsequent combat.
+
+A static control list is useful for reference, but it cannot establish whether a player has successfully performed a mechanic. The practical tutorial gives feedback immediately after an attempted action. Retry and skip provide control over the pacing of that feedback loop.
 
 **How was the work evaluated?**
 
-Unit and browser tests exercise negative tutorial cases, completion, retry, skip, camera switching, pause and real input interactions. They establish responsive functional behavior, not subjective clarity. A human usability comparison and personally chosen interface revision would be needed for an independent Mastered claim.
+Unit tests exercise incorrect actions, wrong-direction firing, dash displacement, EMP, camera gating, failure recovery and upgrade selection. A complete browser walkthrough verifies all seven lessons, retry, skip and transition to a fresh mission. These results establish that the instructional loop functions. They do not establish human comprehension, enjoyment or a measured usability improvement.
 
 **What was your individual contribution?**
 
-I explicitly identified the missing movement/camera functionality and requested practical beginner teaching. These are recorded product-direction decisions. I have not yet recorded personal usability observations or independently implemented an interface revision.
+I identified the need for direct player controls and explicitly requested a practical beginner tutorial. I directed the project to complete its existing gameplay flow and subsequently freeze new features.
 
-**What assistance did you receive?**
+**What assistance did you receive, and what did you personally verify or change?**
 
-ChatGPT designed and implemented the instructional interface, input handling, camera integration, feedback and associated tests.
-
----
-
-#### Evaluation and Iteration — technical iteration evidence (human evaluation pending)
-
-**Where can we examine your work?**
-
-- [V9 initial CI failure](https://github.com/yyryang-source/Neon-Core/actions/runs/48251765480)
-- [RC2 responsive correction](https://github.com/yyryang-source/Neon-Core/commit/38ae7ce95841cd112e6239658f1d75a1acf42468)
-- [Layout regression](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/layout_browser_check.py)
-- [Tutorial walkthrough](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/tests/tutorial_browser_check.py)
-- [Manual acceptance procedures](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/final-acceptance.md)
-- [Successful RC2 CI run](https://github.com/yyryang-source/Neon-Core/actions/runs/48252626810)
-
-**What did you do, and why does it demonstrate this competency at the level you're claiming?**
-
-The prototype was expanded through successive versions and then deliberately frozen to refine the existing experience. One measured interaction issue was narrow-screen horizontal overflow. The implementation was revised to let controls and layout elements wrap or shrink, and the original failing viewport check was retained. The revision was evaluated against more screen sizes and modes. A separate technical iteration improved standalone consistency and real-storage verification.
-
-**How was the work evaluated?**
-
-The failed-to-passed CI sequence is documented technical evaluation and iteration. It is not human play observation, which the rubric explicitly requires for this competency. No human participant feedback, recorded tutorial confusion, personal before/after playthrough or measured usability improvement has been documented. The manual checklist defines how to collect that missing evidence: complete tutorial and missions, record obstacles and completion outcomes, revise a specific issue, and compare the same task before and after the change.
-
-**What was your individual contribution?**
-
-I directed the project toward refinement and final acceptance rather than new features. I have not documented a personally observed play problem and independent revision yet; this entry is not a completed formal claim.
-
-**What assistance did you receive?**
-
-ChatGPT performed the automated evaluation, diagnosed and corrected the layout issue, ran regressions and documented the remaining manual checks.
+ChatGPT designed and implemented the tutorial controller, feedback interface and automated walkthrough. I have not yet documented a personal tutorial playthrough or an independently implemented change based on observed feedback. Before submitting this proposed Developed claim, I need to complete the exercises myself, identify a concrete feedback or progression issue, revise the existing behavior or explain a specific adaptation, and record the verification result.
 
 ---
 
-### Optional specialization evidence (not additional core competencies)
+### Submission and verification status
 
-Technical Art: procedural ship and arena rendering, particles, visual hit feedback and synthesized audio are documented in [Arena rendering](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-ui.js#L20-L24) and [V9 release evaluation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/v9-release-evaluation.md). Procedural Content Generation: deterministic layouts and keyed random encounters are documented in [Arena layout](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/arena-engine.js#L6-L7) and [campaign generation](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/src/campaign.js#L3-L13). These are project evidence for possible specializations, not independently verified student achievements or substitutes for the twelve core competencies.
-
----
-
-### Verification and assessment limits
-
-The competency sections describe separate technical problems and evidence rather than treating the same completed feature as proof of every competency. The final software CI passed, including real HTTP storage restoration, but public deployment, physical device/controller testing, human gameplay balance and independent student evaluation remain separate requirements. These are assessment targets, not awarded grades. See the [final acceptance checklist](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/final-acceptance.md) and [claim preparation worksheet](https://github.com/yyryang-source/Neon-Core/blob/38ae7ce95841cd112e6239658f1d75a1acf42468/docs/claim-worksheet.md) for the remaining personal evaluation tasks.
-
+The [verified RC2 workflow](https://github.com/yyryang-source/Neon-Core/actions/runs/48252626810) passed 115 unit tests, ten browser checks, both standalone build checks and 42 responsive mode/viewport combinations, including an actual HTTP-origin storage test. These results establish software behavior, not independent student mastery. The three proposed claims require personal evidence and confirmation of self-directed project scope before formal submission. No group-project claim is included here. No grading form has been submitted.
