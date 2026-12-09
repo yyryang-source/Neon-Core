@@ -1,0 +1,467 @@
+extends Node2D
+## Native arena. Godot physics handles ship-wall collision; AStarGrid2D handles navigation.
+signal changed
+signal finished(outcome: String)
+const Ship = preload("res://scripts/ship.gd")
+const WORLD := Vector2(1920,1280)
+const CENTER := WORLD/2
+const WEAPONS := {"rail":[18,0.16,720.0],"rapid":[10,0.09,870.0],"siege":[33,0.34,600.0]}
+const ARMORS := {"standard":[120,285.0,0.0],"light":[100,330.0,0.0],"heavy":[140,245.0,0.15]}
+const TYPES := {"scout":[28,145.0,15.0],"hunter":[44,190.0,17.0],"gunner":[42,105.0,18.0],"boss":[420,85.0,34.0]}
+const LESSONS := ["Move right into the gold beacon (WASD / arrows)","Aim at the pink drone and land a shot (mouse / F)","Dash right with Shift; move at least 70 units","Use Space to EMP the nearby drone","Switch camera away from Follow","Defeat the moving scout","Choose an upgrade"]
+var player: Ship
+var camera: Camera2D
+var enemies: Array = []
+var walls: Array[Rect2] = []
+var wall_nodes: Array[Node] = []
+var shots: Array[Dictionary] = []
+var grid := AStarGrid2D.new()
+var rng := RandomNumberGenerator.new()
+var seed_value: int = 179
+var wave: int = 1
+var start_wave: int = 1
+var phase: String = "idle"
+var frozen: bool = false
+var lesson: int = -1
+var completed: bool = false
+var weapon: String = "rail"
+var armor: String = "standard"
+var weapon_rank: int = 0
+var armor_rank: int = 0
+var damage_bonus: int = 0
+var dash_max: float = 1.15
+var dash_cd: float = 0.0
+var dash_left: float = 0.0
+var inv: float = 0.0
+var pulse_cd: float = 0.0
+var fire_cd: float = 0.0
+var dash_vector := Vector2.RIGHT
+var dash_origin := Vector2.ZERO
+var dash_started := false
+var kills: int = 0
+var fired: int = 0
+var hits: int = 0
+var elapsed: float = 0.0
+var camera_mode: int = 0
+var nav_timer: float = 0.0
+var paths: Dictionary = {}
+var touch_move := Vector2.ZERO
+var touch_aim := Vector2.ZERO
+var touch_fire := false
+var touch_dash := false
+var touch_pulse := false
+var dash_pressed := false
+var pulse_pressed := false
+var checkpoint: Dictionary = {}
+func _ready() -> void:
+	camera = Camera2D.new()
+	camera.position = CENTER
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 7.0
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = int(WORLD.x)
+	camera.limit_bottom = int(WORLD.y)
+	add_child(camera)
+	camera.make_current()
+func clear_actors() -> void:
+	if is_instance_valid(player):
+		remove_child(player)
+		player.queue_free()
+	for e in enemies:
+		remove_child(e)
+		e.queue_free()
+	enemies.clear()
+	shots.clear()
+	paths.clear()
+func clear_walls() -> void:
+	for n in wall_nodes:
+		remove_child(n)
+		n.queue_free()
+	wall_nodes.clear()
+	walls.clear()
+func wall(rect: Rect2) -> void:
+	walls.append(rect)
+	var body := StaticBody2D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.position = rect.get_center()
+	var col := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = rect.size
+	col.shape = shape
+	body.add_child(col)
+	add_child(body)
+	wall_nodes.append(body)
+func generate_map() -> void:
+	clear_walls()
+	for y in range(3,13,3):
+		for x in range(3,21,4):
+			if abs(x-12)<3 and abs(y-8)<3: continue
+			if rng.randf()<0.25: continue
+			wall(Rect2(x*80+8,y*80+8,64,64))
+	grid.region = Rect2i(0,0,24,16)
+	grid.cell_size = Vector2(80,80)
+	grid.offset = Vector2(40,40)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	grid.update()
+	for r in walls:
+		grid.set_point_solid(Vector2i(r.get_center()/80))
+func free_position(pos: Vector2, r: float) -> bool:
+	if pos.x<r or pos.y<r or pos.x>WORLD.x-r or pos.y>WORLD.y-r: return false
+	for box in walls:
+		if box.grow(r).has_point(pos): return false
+	return true
+func spawn_actor(kind: String,pos: Vector2,hp: int,spd: float,r: float) -> Ship:
+	var a = Ship.new()
+	a.kind=kind
+	a.position=pos
+	a.health=hp
+	a.max_health=hp
+	a.speed=spd
+	a.radius=r
+	a.tint=Color("64f8e6") if kind=="player" else Color("ff678d")
+	if kind=="boss": a.tint=Color("ffba71")
+	add_child(a)
+	return a
+func reset(seed_num: int=179, first_wave: int=1, w: String="rail", a: String="standard", notify: bool=true) -> void:
+	clear_actors()
+	seed_value=seed_num
+	rng.seed=seed_num
+	generate_map()
+	weapon=w if WEAPONS.has(w) else "rail"
+	armor=a if ARMORS.has(a) else "standard"
+	var hull: Array=ARMORS[armor]
+	player=spawn_actor("player",CENTER,hull[0],hull[1],19)
+	wave=clampi(first_wave,1,5)
+	start_wave=wave
+	phase="combat"
+	frozen=false
+	lesson=-1
+	completed=false
+	weapon_rank=0
+	armor_rank=0
+	damage_bonus=0
+	dash_max=1.15
+	dash_cd=0
+	dash_left=0
+	dash_pressed=false
+	pulse_pressed=false
+	inv=0
+	pulse_cd=0
+	fire_cd=0
+	kills=0
+	fired=0
+	hits=0
+	elapsed=0
+	spawn_wave()
+	capture_checkpoint()
+	if notify: changed.emit()
+func spawn_wave() -> void:
+	shots.clear()
+	paths.clear()
+	for i in range(1 if wave==5 else 3+wave):
+		var k: String="boss" if wave==5 else ("scout" if wave==1 else ["scout","hunter","gunner"][i%3])
+		var t: Array=TYPES[k]
+		var pos := Vector2(100,100)
+		for attempt in range(300):
+			pos=Vector2(rng.randf_range(80,WORLD.x-80),rng.randf_range(80,WORLD.y-80))
+			if not free_position(pos,t[2]) or pos.distance_to(player.position)<420: continue
+			var clear := true
+			for e in enemies:
+				if pos.distance_to(e.position)<t[2]+e.radius+20: clear=false
+			if clear: break
+		var e = spawn_actor(k,pos,t[0],t[1],t[2])
+		e.cooldown=0.7+i*0.13
+		enemies.append(e)
+func start_tutorial(index: int=0) -> void:
+	reset(179,1,"rail","standard",false)
+	clear_actors()
+	clear_walls()
+	grid.update()
+	grid.fill_solid_region(grid.region,false)
+	player=spawn_actor("player",CENTER,120,285,19)
+	lesson=index
+	completed=false
+	checkpoint={}
+	dash_started=false
+	if index==1: enemies.append(spawn_actor("scout",CENTER+Vector2(180,0),18,0,15))
+	if index==3: enemies.append(spawn_actor("scout",CENTER+Vector2(110,0),35,0,15))
+	if index==5: enemies.append(spawn_actor("scout",CENTER+Vector2(250,0),28,145,15))
+	if index==4: set_camera(1)
+	if index==6: phase="reward"
+	changed.emit()
+func set_camera(mode: int) -> void:
+	camera_mode=clampi(mode,0,3)
+	if lesson==4 and mode!=1: start_tutorial(5)
+func reward(id: String) -> bool:
+	if phase!="reward": return false
+	match id:
+		"power": damage_bonus+=7
+		"drive":
+			player.speed+=45
+			dash_max=maxf(0.55,dash_max-0.2)
+		"repair":
+			player.max_health+=20
+			player.health=mini(player.max_health,player.health+45)
+		"weaponGear":
+			if lesson>=0 or weapon_rank>=2: return false
+			weapon_rank+=1
+		"armorGear":
+			if lesson>=0 or armor_rank>=2: return false
+			armor_rank+=1
+		_: return false
+	if lesson==6:
+		completed=true
+		phase="training_complete"
+	else:
+		wave+=1
+		phase="combat"
+		spawn_wave()
+		capture_checkpoint()
+	changed.emit()
+	return true
+func capture_checkpoint() -> void:
+	if lesson>=0 or phase!="combat": return
+	var es: Array=[]
+	for e in enemies:
+		es.append({"kind":e.kind,"x":e.position.x,"y":e.position.y,"hp":e.health,"fire":e.cooldown})
+	checkpoint={"version":1,"seed":seed_value,"wave":wave,"start":start_wave,"weapon":weapon,"armor":armor,"wr":weapon_rank,"ar":armor_rank,"bonus":damage_bonus,"dash_max":dash_max,"hp":player.health,"max_hp":player.max_health,"speed":player.speed,"x":player.position.x,"y":player.position.y,"kills":kills,"fired":fired,"hits":hits,"elapsed":elapsed,"rng":str(rng.state),"enemies":es}
+func restore_checkpoint(data: Dictionary) -> bool:
+	if data.get("version")!=1 or not WEAPONS.has(data.get("weapon")) or not ARMORS.has(data.get("armor")): return false
+	for key in ["seed","wave","start","wr","ar","bonus","dash_max","hp","max_hp","speed","x","y","kills","fired","hits","elapsed"]:
+		if not data.has(key) or not (data[key] is int or data[key] is float) or not is_finite(float(data[key])): return false
+	var w:=int(data.wave)
+	if w<1 or w>5 or data.start<1 or data.start>w or data.hp<=0 or data.hp>data.max_hp or data.max_hp>240 or data.wr<0 or data.wr>2 or data.ar<0 or data.ar>2: return false
+	if not data.get("enemies") is Array or data.enemies.size()!=(1 if w==5 else 3+w): return false
+	for e in data.enemies:
+		if not e is Dictionary or not TYPES.has(e.get("kind")): return false
+		for key in ["x","y","hp","fire"]:
+			if not e.has(key) or not (e[key] is int or e[key] is float) or not is_finite(float(e[key])): return false
+		if e.hp<=0 or e.hp>TYPES[e.kind][0]: return false
+	reset(int(data.seed),w,data.weapon,data.armor,false)
+	for e in enemies:
+		remove_child(e)
+		e.queue_free()
+	enemies.clear()
+	player.position=Vector2(data.x,data.y)
+	if not free_position(player.position,19): return false
+	player.health=int(data.hp)
+	player.max_health=int(data.max_hp)
+	player.speed=float(data.speed)
+	start_wave=int(data.start)
+	weapon_rank=int(data.wr)
+	armor_rank=int(data.ar)
+	damage_bonus=int(data.bonus)
+	dash_max=float(data.dash_max)
+	kills=int(data.kills)
+	fired=int(data.fired)
+	hits=int(data.hits)
+	elapsed=float(data.elapsed)
+	rng.state=int(data.get("rng","0"))
+	for d in data.enemies:
+		var t: Array=TYPES[d.kind]
+		var pos:=Vector2(d.x,d.y)
+		if not free_position(pos,t[2]): return false
+		var e=spawn_actor(d.kind,pos,int(d.hp),t[1],t[2])
+		e.max_health=t[0]
+		e.cooldown=float(d.fire)
+		enemies.append(e)
+	capture_checkpoint()
+	changed.emit()
+	return true
+func bounded(a: Ship) -> void:
+	a.position=a.position.clamp(Vector2.ONE*a.radius,WORLD-Vector2.ONE*a.radius)
+func visible_line(a: Vector2,b: Vector2) -> bool:
+	for r in walls:
+		if Geometry2D.segment_intersects_segment(a,b,r.position,Vector2(r.end.x,r.position.y))!=null: return false
+		if Geometry2D.segment_intersects_segment(a,b,Vector2(r.end.x,r.position.y),r.end)!=null: return false
+		if Geometry2D.segment_intersects_segment(a,b,r.end,Vector2(r.position.x,r.end.y))!=null: return false
+		if Geometry2D.segment_intersects_segment(a,b,Vector2(r.position.x,r.end.y),r.position)!=null: return false
+	return true
+func shoot(pos: Vector2,angle: float,speed: float,damage: int,hostile: bool) -> void:
+	if shots.size()>=420: return
+	shots.append({"pos":pos,"vel":Vector2.from_angle(angle)*speed,"damage":damage,"hostile":hostile,"life":2.0})
+func hurt(amount: int) -> void:
+	if inv>0 or phase!="combat": return
+	player.health=maxi(0,player.health-maxi(1,roundi(amount*(1.0-ARMORS[armor][2]-0.08*armor_rank))))
+	inv=0.48
+	if player.health==0:
+		phase="defeat"
+		shots.clear()
+		finished.emit(phase)
+		changed.emit()
+func hit(e: Ship,amount: int) -> void:
+	if e.health<=0: return
+	e.health=maxi(0,e.health-amount)
+	if e.health==0: kills+=1
+func _physics_process(dt: float) -> void:
+	if not is_instance_valid(player) or frozen: return
+	update_camera(dt)
+	if phase!="combat": return
+	var motion:=Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)),float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN))-float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
+	var pads:=Input.get_connected_joypads()
+	var aim:=get_global_mouse_position()-player.position
+	var fire:=Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_physical_key_pressed(KEY_F) or touch_fire
+	var dash:=Input.is_physical_key_pressed(KEY_SHIFT) or touch_dash
+	var pulse:=Input.is_physical_key_pressed(KEY_SPACE) or touch_pulse
+	if not pads.is_empty():
+		var pad:=pads[0]
+		if motion.length()<0.01: motion=Vector2(Input.get_joy_axis(pad,JOY_AXIS_LEFT_X),Input.get_joy_axis(pad,JOY_AXIS_LEFT_Y))
+		var stick:=Vector2(Input.get_joy_axis(pad,JOY_AXIS_RIGHT_X),Input.get_joy_axis(pad,JOY_AXIS_RIGHT_Y))
+		if stick.length()>0.18: aim=stick
+		fire=fire or Input.get_joy_axis(pad,JOY_AXIS_TRIGGER_RIGHT)>0.5 or Input.is_joy_button_pressed(pad,JOY_BUTTON_X)
+		dash=dash or Input.is_joy_button_pressed(pad,JOY_BUTTON_A)
+		pulse=pulse or Input.is_joy_button_pressed(pad,JOY_BUTTON_B)
+	if touch_move.length()>0.01: motion=touch_move
+	if touch_aim.length()>0.01: aim=touch_aim
+	if motion.length()<0.18: motion=Vector2.ZERO
+	step(dt,motion.limit_length(),aim,fire,dash,pulse)
+	touch_dash=false
+	touch_pulse=false
+func step(dt: float,motion: Vector2,aim: Vector2,fire: bool,dash: bool,pulse: bool) -> void:
+	if phase!="combat" or frozen: return
+	if lesson in [1,3,4]: motion=Vector2.ZERO
+	if lesson>=0 and lesson!=5:
+		fire=fire and lesson==1
+		dash=dash and lesson==2
+		pulse=pulse and lesson==3
+	elapsed+=dt
+	dash_cd=maxf(0,dash_cd-dt)
+	dash_left=maxf(0,dash_left-dt)
+	inv=maxf(0,inv-dt)
+	pulse_cd=maxf(0,pulse_cd-dt)
+	fire_cd=maxf(0,fire_cd-dt)
+	if aim.length()>0.01: player.facing=aim.angle()
+	if dash and not dash_pressed and dash_cd==0:
+		dash_vector=motion.normalized() if motion.length()>0.01 else Vector2.from_angle(player.facing)
+		dash_cd=dash_max
+		dash_left=0.16
+		inv=maxf(inv,0.18)
+		dash_origin=player.position
+		dash_started=true
+	dash_pressed=dash
+	player.velocity=player.velocity.lerp(motion.limit_length()*player.speed,1-exp(-dt*15))
+	if dash_left>0: player.velocity=dash_vector*840
+	player.move_and_slide()
+	bounded(player)
+	if fire and fire_cd==0:
+		var w: Array=WEAPONS[weapon]
+		shoot(player.position+Vector2.from_angle(player.facing)*24,player.facing,w[2],roundi((w[0]+damage_bonus)*(1+0.15*weapon_rank)),false)
+		fired+=1
+		fire_cd=w[1]
+	if pulse and not pulse_pressed and pulse_cd==0:
+		pulse_cd=4
+		for e in enemies:
+			if e.position.distance_to(player.position)<190 and visible_line(player.position,e.position): hit(e,35)
+		for i in range(shots.size()-1,-1,-1):
+			if shots[i].hostile and shots[i].pos.distance_to(player.position)<190: shots.remove_at(i)
+	pulse_pressed=pulse
+	nav_timer-=dt
+	if nav_timer<=0:
+		paths.clear()
+		nav_timer=0.24
+	for e in enemies:
+		if e.health<=0: continue
+		var to_player: Vector2=player.position-e.position
+		var distance:=to_player.length()
+		var los:=visible_line(e.position,player.position)
+		e.facing=to_player.angle()
+		e.cooldown=maxf(0,e.cooldown-dt)
+		var direction:=to_player.normalized()
+		if not los:
+			if not paths.has(e.get_instance_id()):
+				var origin_cell:=Vector2i(e.position/80).clamp(Vector2i.ZERO,Vector2i(23,15))
+				var dest:=Vector2i(player.position/80).clamp(Vector2i.ZERO,Vector2i(23,15))
+				paths[e.get_instance_id()]=grid.get_point_path(origin_cell,dest) if not grid.is_point_solid(origin_cell) and not grid.is_point_solid(dest) else PackedVector2Array()
+			var path: PackedVector2Array=paths[e.get_instance_id()]
+			if path.size()>1: direction=(path[1]-e.position).normalized()
+		if e.kind=="gunner" and los and distance<390:
+			direction=-direction if distance<210 else direction.orthogonal()*0.45
+		if distance>720 and e.kind!="boss": direction=Vector2(cos(elapsed*0.7+e.position.x*0.01),sin(elapsed*0.7+e.position.y*0.01))*0.35
+		if e.kind=="boss":
+			if e.tell>0:
+				e.tell-=dt
+				direction=Vector2.ZERO
+				if e.tell<=0:
+					var count:=16 if e.health<=210 else 10
+					for j in count: shoot(e.position,e.locked_angle+j*TAU/count,250,12,true)
+					e.cooldown=1.0 if e.health<=210 else 1.65
+			elif e.cooldown==0 and distance<660:
+				e.tell=0.7
+				e.locked_angle=e.facing
+		elif e.kind=="gunner" and los and distance<550 and e.cooldown==0:
+			shoot(e.position+direction*22,e.facing,350,10,true)
+			e.cooldown=1.25
+		for other in enemies:
+			if other==e or other.health<=0: continue
+			var sep: Vector2=e.position-other.position
+			if sep.length()>0 and sep.length()<e.radius+other.radius+12: direction+=sep.normalized()*0.7
+		e.velocity=direction.limit_length()*e.speed
+		e.move_and_slide()
+		bounded(e)
+		if e.position.distance_to(player.position)<e.radius+player.radius: hurt(20 if e.kind=="boss" else 9)
+		if phase=="defeat": return
+	for i in range(shots.size()-1,-1,-1):
+		var b: Dictionary=shots[i]
+		var old: Vector2=b.pos
+		b.pos+=b.vel*dt
+		b.life-=dt
+		var gone: bool=b.life<=0 or not free_position(b.pos,4) or not visible_line(old,b.pos)
+		if not gone and b.hostile and b.pos.distance_to(player.position)<player.radius+6:
+			hurt(b.damage)
+			gone=true
+		elif not gone and not b.hostile:
+			for e in enemies:
+				if e.health>0 and b.pos.distance_to(e.position)<e.radius+4:
+					hit(e,b.damage)
+					hits+=1
+					gone=true
+					break
+		if phase=="defeat": return
+		if gone: shots.remove_at(i)
+	for i in range(enemies.size()-1,-1,-1):
+		if enemies[i].health<=0:
+			var e: Node=enemies.pop_at(i)
+			remove_child(e)
+			e.queue_free()
+	if lesson==0 and player.position.distance_to(CENTER+Vector2(180,0))<=34: start_tutorial(1)
+	elif lesson==1 and hits>0: start_tutorial(2)
+	elif lesson==2 and dash_started and player.position.distance_to(dash_origin)>=70: start_tutorial(3)
+	elif lesson==3 and kills>0 and pulse_cd>0: start_tutorial(4)
+	elif lesson==5 and enemies.is_empty():
+		lesson=6
+		phase="reward"
+		changed.emit()
+	elif lesson<0 and enemies.is_empty():
+		phase="victory" if wave==5 else "reward"
+		shots.clear()
+		if phase=="victory": finished.emit(phase)
+		changed.emit()
+	player.queue_redraw()
+	for e in enemies: e.queue_redraw()
+	queue_redraw()
+func update_camera(_dt: float) -> void:
+	var target: Vector2=player.position
+	var z:=1.0
+	match camera_mode:
+		0: target+=Vector2.from_angle(player.facing)*105
+		2:
+			var offset: Vector2=player.position-camera.position
+			target=camera.position+offset-offset.clamp(Vector2(-110,-75),Vector2(110,75))
+		3:
+			target=CENTER
+			z=minf(get_viewport_rect().size.x/WORLD.x,get_viewport_rect().size.y/WORLD.y)
+	if camera_mode!=3 and dash_left>0: z=0.9
+	camera.position=target
+	camera.zoom=camera.zoom.lerp(Vector2.ONE*z,0.06)
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO,WORLD),Color("091828"))
+	for x in range(0,int(WORLD.x),80): draw_line(Vector2(x,0),Vector2(x,WORLD.y),Color("142c3c"))
+	for y in range(0,int(WORLD.y),80): draw_line(Vector2(0,y),Vector2(WORLD.x,y),Color("142c3c"))
+	for r in walls:
+		draw_rect(r,Color("24394c"))
+		draw_rect(r,Color("4f768a"),false,2)
+	for b in shots: draw_circle(b.pos,6 if b.hostile else 4,Color("ff678d") if b.hostile else Color("64f8e6"))
+	if lesson==0: draw_arc(CENTER+Vector2(180,0),34,0,TAU,48,Color("fbc76a"),4)
+	if is_instance_valid(player) and inv>0: draw_arc(player.position,player.radius+7,0,TAU,32,Color("64c9ff"),2)
