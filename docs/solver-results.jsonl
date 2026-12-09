@@ -1,0 +1,3 @@
+{"mode":"standard","route":["strike","strike","strike","battery","strike","pulse","pulse","battery","pulse","pulse","burst"],"hull":8,"turns":9,"explored":141038}
+{"mode":"expert","route":["strike","guard","pulse","strike","battery","pulse","pulse","strike","battery","pulse","pulse","burst"],"hull":2,"turns":10,"explored":210123}
+{"mode":"training","route":["strike","strike","strike","battery","strike","pulse","pulse","battery","pulse","pulse","burst"],"hull":22,"turns":9,"explored":152456}

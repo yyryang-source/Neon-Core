@@ -1,0 +1,139 @@
+TAP version 13
+# standard hull 8 turns 9
+# expert hull 2 turns 10
+# training hull 22 turns 9
+# Subtest: initial state and mode values
+ok 1 - initial state and mode values
+  ---
+  duration_ms: 1.073592
+  type: 'test'
+  ...
+# Subtest: strike builds focus and spends net energy
+ok 2 - strike builds focus and spends net energy
+  ---
+  duration_ms: 0.405292
+  type: 'test'
+  ...
+# Subtest: guard grants focus only when damage is blocked
+ok 3 - guard grants focus only when damage is blocked
+  ---
+  duration_ms: 0.174283
+  type: 'test'
+  ...
+# Subtest: guard against repair gives no focus
+ok 4 - guard against repair gives no focus
+  ---
+  duration_ms: 0.158469
+  type: 'test'
+  ...
+# Subtest: focus capped at three
+ok 5 - focus capped at three
+  ---
+  duration_ms: 0.122535
+  type: 'test'
+  ...
+# Subtest: overdrive locked until sufficient focus
+ok 6 - overdrive locked until sufficient focus
+  ---
+  duration_ms: 0.669682
+  type: 'test'
+  ...
+# Subtest: pulse mitigates current attack only
+ok 7 - pulse mitigates current attack only
+  ---
+  duration_ms: 0.209406
+  type: 'test'
+  ...
+# Subtest: repair and charge obey resource caps
+ok 8 - repair and charge obey resource caps
+  ---
+  duration_ms: 0.227684
+  type: 'test'
+  ...
+# Subtest: enemy repair is capped
+ok 9 - enemy repair is capped
+  ---
+  duration_ms: 0.375598
+  type: 'test'
+  ...
+# Subtest: energy drain cannot create negative energy
+ok 10 - energy drain cannot create negative energy
+  ---
+  duration_ms: 0.370189
+  type: 'test'
+  ...
+# Subtest: boss changes pattern below half health, not midway through displayed turn
+ok 11 - boss changes pattern below half health, not midway through displayed turn
+  ---
+  duration_ms: 0.186812
+  type: 'test'
+  ...
+# Subtest: lethal strike prevents retaliation even on hostile repair turn
+ok 12 - lethal strike prevents retaliation even on hostile repair turn
+  ---
+  duration_ms: 0.108153
+  type: 'test'
+  ...
+# Subtest: reward atomic and persistent
+ok 13 - reward atomic and persistent
+  ---
+  duration_ms: 0.228445
+  type: 'test'
+  ...
+# Subtest: invalid actions and mode do not mutate state
+ok 14 - invalid actions and mode do not mutate state
+  ---
+  duration_ms: 0.195846
+  type: 'test'
+  ...
+# Subtest: preview is pure and matches commit for every available action across winning paths
+ok 15 - preview is pure and matches commit for every available action across winning paths
+  ---
+  duration_ms: 8.788227
+  type: 'test'
+  ...
+# Subtest: observer notification and snapshot isolation
+ok 16 - observer notification and snapshot isolation
+  ---
+  duration_ms: 0.201344
+  type: 'test'
+  ...
+# Subtest: standard: complete winning route
+ok 17 - standard: complete winning route
+  ---
+  duration_ms: 1.013511
+  type: 'test'
+  ...
+# Subtest: expert: complete winning route
+ok 18 - expert: complete winning route
+  ---
+  duration_ms: 0.252461
+  type: 'test'
+  ...
+# Subtest: training: complete winning route
+ok 19 - training: complete winning route
+  ---
+  duration_ms: 0.158119
+  type: 'test'
+  ...
+# Subtest: defeat terminal and reset clears statistics
+ok 20 - defeat terminal and reset clears statistics
+  ---
+  duration_ms: 0.221525
+  type: 'test'
+  ...
+# Subtest: deterministic pseudo-random simulation maintains state invariants
+ok 21 - deterministic pseudo-random simulation maintains state invariants
+  ---
+  duration_ms: 32.797506
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.915105

@@ -1,0 +1,1 @@
+Browser checks PASS: initial state, 3-wave click-through, victory, keyboard, disabled action, defeat, restart, mobile width, no page errors.
