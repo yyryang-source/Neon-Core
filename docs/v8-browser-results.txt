@@ -1,0 +1,7 @@
+PASS: start, keyboard movement/minimap, dash, EMP, pointer firing, four camera modes, pause, resume, seed restart, mobile layout, zero page errors. Desktop keyboard/mouse controls only.
+PASS: initial state, locked Overdrive, forecast, full victory, difficulty, keyboard, focus, defeat, replay, mobile width, zero page errors.
+PASS: main menu idle freeze, five-wave selection, boss drill, seed restart, pause/settings freeze, preference persistence (storage adapter), controls, cancel/confirm exit, defaults, mobile width, victory/defeat presentation (terminal-state fixture), zero page errors.
+PASS: seven practical exercises, completion, fresh mission, repeat, retry, skip, mobile layout, zero browser errors. Desktop input only.
+PASS: Adaptive counterfire, forecast visibility, replay download, reset, replay restore, invalid replay rejection, victory, mobile width, zero page errors.
+PASS: five-wave expedition, module selection, fortify intent, cooldown lock, complete victory, restart, mobile width, zero page errors.
+PASS: inlined modular and standalone pages, seed validation, audio toggle, gear, event branch, full Rogue victory, replay download/restore, achievement persistence (storage shim), 10 Endless waves, wave 11, mobile width, zero page errors.

@@ -1,6 +1,12 @@
-# Neon Core — Tactical Survival V7.0
+# Neon Core — Tactical Survival V8.0
 
 An offline, browser-based tactical combat prototype for ECS 179. Survive three, five, seven or endless enemy waves by managing hull, energy and focus. Each enemy announces its next move; select an action, inspect its forecast, and choose a persistent upgrade after each victory. No external assets or runtime dependencies.
+
+## Flight Deck (V8)
+
+The real-time Arena now opens on a frozen launch menu with a campaign, four wave drills (waves 2–5), tutorial, controls and settings. Each drill starts with fresh hull and continues through the final boss. Escape pauses, or returns from a submenu; exiting a live mission requires confirmation. Settings (camera, audio, camera shake) use validated local storage when available and respect reduced-motion preferences. Victory and defeat panels report waves cleared, eliminations, time, accuracy, hull and seed. Restart uses the selected mission and seed. No run checkpoint saves or touch/gamepad controls yet.
+
+Evidence: [menu state and preference model](src/arena-menu.js), [Arena interface](src/arena-ui.js), [menu tests](tests/menu.test.js), [browser checks](tests/menu_browser_check.py), [evaluation](docs/v8-menu-evaluation.md), [unit results](docs/v8-test-results.txt), [browser results](docs/v8-browser-results.txt).
 
 ## Flight Training (V7)
 
@@ -78,3 +84,5 @@ The V1–V5 prototype, documentation and automated tests were developed with Cha
 For V6 Arena run `node --test tests/arena.test.js`, `node tests/arena_solver.js`, and `python tests/arena_browser_check.py` with Playwright and Chromium installed. V6 is AI-assisted development, like the previous prototypes; automated results do not establish independent student authorship.
 
 V7 adds guided training with the same AI-assisted development provenance. Verify with `node --test tests/*.test.js` and `python tests/tutorial_browser_check.py`.
+
+V8 continues the AI-assisted prototype; verify with `node --test tests/*.test.js` and `python tests/menu_browser_check.py`. Settings persistence was tested through a controlled storage adapter; real deployed-origin persistence and human usability remain unverified.
