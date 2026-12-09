@@ -25,7 +25,12 @@ func run() -> void:
 			if not ok: break
 			var s: Dictionary=t.state
 			var actual: Array=[s.phase,s.wave,s.turn,s.player.hp,s.player.energy,s.player.focus,s.enemy.hp,s.enemy.armor,s.stats.wavesCleared]
-			check(actual==route.expected[j],"legacy parity %s step %d: %s != %s" % [route.mode,j,actual,route.expected[j]])
+			# JSON numbers are floats; compare every discrete state field exactly.
+			var expected: Array=route.expected[j]
+			var parity: bool=actual.size()==expected.size() and actual[0]==expected[0]
+			for field in range(1,actual.size()):
+				parity=parity and (expected[field] is float or expected[field] is int) and float(actual[field])==float(expected[field])
+			check(parity,"legacy parity %s step %d: %s != %s" % [route.mode,j,actual,expected])
 			if not preview.is_empty(): check(t.state==preview,"preview matches commit")
 		var snapshot:=t.state.duplicate(true)
 		check(t.load_replay(t.export_replay()),"replay accepted")
