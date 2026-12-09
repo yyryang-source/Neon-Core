@@ -1,0 +1,6 @@
+Local verification summary — V4.0
+Command: node --test tests/game.test.js tests/v3.test.js tests/v4.test.js
+Tests: 46; pass: 46; fail: 0; skipped: 0; cancelled: 0.
+Original V2 and V3 tests: 33; new V4 tests: 13.
+Expedition winning routes: Assault 19 hull / 15 actions; Engineer 20 hull / 18 actions; Bulwark 29 hull / 19 actions.
+These are local automated results; not GitHub CI or human playtesting. The full TAP log is included in the downloadable V4 source archive.
