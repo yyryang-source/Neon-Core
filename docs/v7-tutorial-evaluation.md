@@ -1,0 +1,9 @@
+# Flight Training evaluation (V7)
+
+The Arena launch screen now offers a seven-step hands-on tutorial as an alternative to immediate launch. The header also allows training to be revisited. A separate Tutorial controller uses the existing Arena simulation rather than a scripted video or a second set of physics rules. Stage completion checks actual position, projectile hits, dash displacement, EMP damage, camera selection, live combat victory and an accepted upgrade. An idle practice flag permits safe empty rooms without automatically clearing a mission wave; reset disables this flag in regular play.
+
+## Verification and tradeoffs
+
+Nine new unit tests cover progression gating, successful mechanics, retry, idle practice isolation and completion. All 94 tests (85 existing and 9 new) passed. A Playwright walkthrough used keyboard and pointer input, camera selection and an upgrade button to complete every step, then launched a fresh mission, restarted training, retried and skipped it. The existing Arena browser acceptance suite also passed. See the adjacent logs and test sources. The tutorial controller resets resources between exercises to make practice repeatable; the cost is that it does not teach resource management across multiple waves. The final live scout exercise restores normal combat rules. Training upgrades are intentionally discarded at launch.
+
+The interface displays current instructions, objective beacon, progress, retry and skip controls. It is designed for desktop input; mobile layout was checked, not touch gameplay. Automated results are not human usability observations. For independent evaluation, observe a new player without coaching, record the steps where they hesitate, and revise the lesson based on observed results. The implementation is AI-assisted; personal contributions should be reported accurately.

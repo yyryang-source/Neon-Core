@@ -1,6 +1,12 @@
-# Neon Core — Tactical Survival V6.0
+# Neon Core — Tactical Survival V7.0
 
 An offline, browser-based tactical combat prototype for ECS 179. Survive three, five, seven or endless enemy waves by managing hull, energy and focus. Each enemy announces its next move; select an action, inspect its forecast, and choose a persistent upgrade after each victory. No external assets or runtime dependencies.
+
+## Flight Training (V7)
+
+Choose **Start tutorial** on the Arena launch screen, or **Tutorial** in the header at any time. Seven guided exercises teach movement to a visible beacon, projectile hits, dash displacement, EMP, changing camera mode, fighting a moving scout, and choosing an upgrade. Progress advances only after the simulated objective succeeds. Retry step resets the current exercise; Skip tutorial or Start mission creates a fresh mission using the selected seed. Training progress and upgrades never carry into the campaign. Desktop keyboard and mouse are required.
+
+Evidence: [tutorial controller](src/arena-tutorial.js), [tutorial unit tests](tests/tutorial.test.js), [browser walkthrough](tests/tutorial_browser_check.py), [evaluation](docs/v7-tutorial-evaluation.md), [unit results](docs/v7-test-results.txt), [browser results](docs/v7-browser-results.txt).
 
 ## Real-time Arena Ops (V6)
 
@@ -70,3 +76,5 @@ See [technical evaluation](docs/evaluation.md), [claim worksheet](docs/claim-wor
 The V1–V5 prototype, documentation and automated tests were developed with ChatGPT assistance. The reported tests were actually executed in the generation environment; they are not evidence of independent student authorship or human playtesting. Review course AI rules, make and evaluate your own changes, and disclose assistance accurately before making any individual claim. No competency grade is guaranteed.
 
 For V6 Arena run `node --test tests/arena.test.js`, `node tests/arena_solver.js`, and `python tests/arena_browser_check.py` with Playwright and Chromium installed. V6 is AI-assisted development, like the previous prototypes; automated results do not establish independent student authorship.
+
+V7 adds guided training with the same AI-assisted development provenance. Verify with `node --test tests/*.test.js` and `python tests/tutorial_browser_check.py`.

@@ -1,0 +1,581 @@
+TAP version 13
+# Subtest: seeded obstacle layout reproducible and varied
+ok 1 - seeded obstacle layout reproducible and varied
+  ---
+  duration_ms: 3.664175
+  type: 'test'
+  ...
+# Subtest: spawn placements outside obstacles and player exclusion radius
+ok 2 - spawn placements outside obstacles and player exclusion radius
+  ---
+  duration_ms: 7.505989
+  type: 'test'
+  ...
+# Subtest: diagonal movement normalized; acceleration and deceleration
+ok 3 - diagonal movement normalized; acceleration and deceleration
+  ---
+  duration_ms: 24.507522
+  type: 'test'
+  ...
+# Subtest: fixed step equivalent at 30, 60 and 120 fps
+ok 4 - fixed step equivalent at 30, 60 and 120 fps
+  ---
+  duration_ms: 15.434285
+  type: 'test'
+  ...
+# Subtest: axis slide and swept collision prevent crossing walls at dash speed
+ok 5 - axis slide and swept collision prevent crossing walls at dash speed
+  ---
+  duration_ms: 0.460225
+  type: 'test'
+  ...
+# Subtest: arena boundaries never crossed
+ok 6 - arena boundaries never crossed
+  ---
+  duration_ms: 0.163518
+  type: 'test'
+  ...
+# Subtest: dash moves quickly, grants invulnerability and obeys cooldown
+ok 7 - dash moves quickly, grants invulnerability and obeys cooldown
+  ---
+  duration_ms: 1.510011
+  type: 'test'
+  ...
+# Subtest: line-of-sight and flow field route around obstacle
+ok 8 - line-of-sight and flow field route around obstacle
+  ---
+  duration_ms: 0.427526
+  type: 'test'
+  ...
+# Subtest: enemy actually navigates around wall over time
+ok 9 - enemy actually navigates around wall over time
+  ---
+  duration_ms: 10.10199
+  type: 'test'
+  ...
+# Subtest: projectile pool capacity, reuse, clear
+ok 10 - projectile pool capacity, reuse, clear
+  ---
+  duration_ms: 0.60948
+  type: 'test'
+  ...
+# Subtest: fire damages a target and records accuracy
+ok 11 - fire damages a target and records accuracy
+  ---
+  duration_ms: 1.590523
+  type: 'test'
+  ...
+# Subtest: projectiles stop on obstacles
+ok 12 - projectiles stop on obstacles
+  ---
+  duration_ms: 8.48055
+  type: 'test'
+  ...
+# Subtest: EMP damages nearby visible enemies and clears hostile projectiles with cooldown
+ok 13 - EMP damages nearby visible enemies and clears hostile projectiles with cooldown
+  ---
+  duration_ms: 1.089525
+  type: 'test'
+  ...
+# Subtest: gunner retreat and hostile ranged attack
+ok 14 - gunner retreat and hostile ranged attack
+  ---
+  duration_ms: 4.619138
+  type: 'test'
+  ...
+# Subtest: boss telegraphs then fires, phase two increases barrage
+ok 15 - boss telegraphs then fires, phase two increases barrage
+  ---
+  duration_ms: 11.955245
+  type: 'test'
+  ...
+# Subtest: damage invulnerability and terminal defeat
+ok 16 - damage invulnerability and terminal defeat
+  ---
+  duration_ms: 0.38365
+  type: 'test'
+  ...
+# Subtest: reward selection atomic, upgrades persist and next wave clears bullets
+ok 17 - reward selection atomic, upgrades persist and next wave clears bullets
+  ---
+  duration_ms: 0.55006
+  type: 'test'
+  ...
+# Subtest: camera smoothing, lookahead, deadzone, overview and clamp
+ok 18 - camera smoothing, lookahead, deadzone, overview and clamp
+  ---
+  duration_ms: 0.27129
+  type: 'test'
+  ...
+# Subtest: camera coordinate transform and dynamic dash zoom
+ok 19 - camera coordinate transform and dynamic dash zoom
+  ---
+  duration_ms: 0.178099
+  type: 'test'
+  ...
+# Subtest: automated full five-wave victory: seed 179
+ok 20 - automated full five-wave victory: seed 179
+  ---
+  duration_ms: 397.287898
+  type: 'test'
+  ...
+# Subtest: automated full five-wave victory: seed 42
+ok 21 - automated full five-wave victory: seed 42
+  ---
+  duration_ms: 277.132583
+  type: 'test'
+  ...
+# Subtest: automated full five-wave victory: seed 123
+ok 22 - automated full five-wave victory: seed 123
+  ---
+  duration_ms: 149.429221
+  type: 'test'
+  ...
+# standard hull 8 turns 9
+# expert hull 2 turns 10
+# training hull 22 turns 9
+# Subtest: initial state and mode values
+ok 23 - initial state and mode values
+  ---
+  duration_ms: 2.655141
+  type: 'test'
+  ...
+# Subtest: strike builds focus and spends net energy
+ok 24 - strike builds focus and spends net energy
+  ---
+  duration_ms: 0.641759
+  type: 'test'
+  ...
+# Subtest: guard grants focus only when damage is blocked
+ok 25 - guard grants focus only when damage is blocked
+  ---
+  duration_ms: 0.221825
+  type: 'test'
+  ...
+# Subtest: guard against repair gives no focus
+ok 26 - guard against repair gives no focus
+  ---
+  duration_ms: 0.276097
+  type: 'test'
+  ...
+# Subtest: focus capped at three
+ok 27 - focus capped at three
+  ---
+  duration_ms: 0.188104
+  type: 'test'
+  ...
+# Subtest: overdrive locked until sufficient focus
+ok 28 - overdrive locked until sufficient focus
+  ---
+  duration_ms: 1.292102
+  type: 'test'
+  ...
+# Subtest: pulse mitigates current attack only
+ok 29 - pulse mitigates current attack only
+  ---
+  duration_ms: 0.471212
+  type: 'test'
+  ...
+# Subtest: repair and charge obey resource caps
+ok 30 - repair and charge obey resource caps
+  ---
+  duration_ms: 0.395968
+  type: 'test'
+  ...
+# Subtest: enemy repair is capped
+ok 31 - enemy repair is capped
+  ---
+  duration_ms: 0.439704
+  type: 'test'
+  ...
+# Subtest: energy drain cannot create negative energy
+ok 32 - energy drain cannot create negative energy
+  ---
+  duration_ms: 0.445914
+  type: 'test'
+  ...
+# Subtest: boss changes pattern below half health, not midway through displayed turn
+ok 33 - boss changes pattern below half health, not midway through displayed turn
+  ---
+  duration_ms: 0.303249
+  type: 'test'
+  ...
+# Subtest: lethal strike prevents retaliation even on hostile repair turn
+ok 34 - lethal strike prevents retaliation even on hostile repair turn
+  ---
+  duration_ms: 0.183387
+  type: 'test'
+  ...
+# Subtest: reward atomic and persistent
+ok 35 - reward atomic and persistent
+  ---
+  duration_ms: 0.365281
+  type: 'test'
+  ...
+# Subtest: invalid actions and mode do not mutate state
+ok 36 - invalid actions and mode do not mutate state
+  ---
+  duration_ms: 0.174433
+  type: 'test'
+  ...
+# Subtest: preview is pure and matches commit for every available action across winning paths
+ok 37 - preview is pure and matches commit for every available action across winning paths
+  ---
+  duration_ms: 18.500898
+  type: 'test'
+  ...
+# Subtest: observer notification and snapshot isolation
+ok 38 - observer notification and snapshot isolation
+  ---
+  duration_ms: 0.26468
+  type: 'test'
+  ...
+# Subtest: standard: complete winning route
+ok 39 - standard: complete winning route
+  ---
+  duration_ms: 1.251892
+  type: 'test'
+  ...
+# Subtest: expert: complete winning route
+ok 40 - expert: complete winning route
+  ---
+  duration_ms: 0.433134
+  type: 'test'
+  ...
+# Subtest: training: complete winning route
+ok 41 - training: complete winning route
+  ---
+  duration_ms: 0.295006
+  type: 'test'
+  ...
+# Subtest: defeat terminal and reset clears statistics
+ok 42 - defeat terminal and reset clears statistics
+  ---
+  duration_ms: 0.396139
+  type: 'test'
+  ...
+# Subtest: deterministic pseudo-random simulation maintains state invariants
+ok 43 - deterministic pseudo-random simulation maintains state invariants
+  ---
+  duration_ms: 100.307512
+  type: 'test'
+  ...
+# Subtest: tutorial begins independently with seven exercises and no dangerous enemy
+ok 44 - tutorial begins independently with seven exercises and no dangerous enemy
+  ---
+  duration_ms: 2.662392
+  type: 'test'
+  ...
+# Subtest: movement must enter beacon; shots cannot skip movement
+ok 45 - movement must enter beacon; shots cannot skip movement
+  ---
+  duration_ms: 10.329674
+  type: 'test'
+  ...
+# Subtest: aiming must land a real projectile hit
+ok 46 - aiming must land a real projectile hit
+  ---
+  duration_ms: 9.901297
+  type: 'test'
+  ...
+# Subtest: dash requires an actual dash displacement
+ok 47 - dash requires an actual dash displacement
+  ---
+  duration_ms: 7.826783
+  type: 'test'
+  ...
+# Subtest: EMP must hit the target; shooting cannot bypass it
+ok 48 - EMP must hit the target; shooting cannot bypass it
+  ---
+  duration_ms: 6.463874
+  type: 'test'
+  ...
+# Subtest: camera choice only advances the camera lesson
+ok 49 - camera choice only advances the camera lesson
+  ---
+  duration_ms: 2.259503
+  type: 'test'
+  ...
+# Subtest: live combat defeat can be retried at the same lesson
+ok 50 - live combat defeat can be retried at the same lesson
+  ---
+  duration_ms: 2.724796
+  type: 'test'
+  ...
+# Subtest: complete all seven steps using real simulation and upgrade gating
+ok 51 - complete all seven steps using real simulation and upgrade gating
+  ---
+  duration_ms: 4.797918
+  type: 'test'
+  ...
+# Subtest: idle training space cannot clear a wave and reset restores mission rules
+ok 52 - idle training space cannot clear a wave and reset restores mission rules
+  ---
+  duration_ms: 3.543654
+  type: 'test'
+  ...
+# Adaptive repeated route: 14 hull; mixed route: 22 hull. Not a controlled single-variable comparison.
+# Subtest: adaptive counterfire is telegraphed only after two committed attacks
+ok 53 - adaptive counterfire is telegraphed only after two committed attacks
+  ---
+  duration_ms: 1.845377
+  type: 'test'
+  ...
+# Subtest: preview neither updates history nor changes already announced intent
+ok 54 - preview neither updates history nor changes already announced intent
+  ---
+  duration_ms: 2.396089
+  type: 'test'
+  ...
+# Subtest: resource streak adds a drain and switching actions clears it
+ok 55 - resource streak adds a drain and switching actions clears it
+  ---
+  duration_ms: 0.27192
+  type: 'test'
+  ...
+# Subtest: guard streak enables repair only against damaged enemies
+ok 56 - guard streak enables repair only against damaged enemies
+  ---
+  duration_ms: 0.194845
+  type: 'test'
+  ...
+# Subtest: adaptive streak resets on new wave; history persists
+ok 57 - adaptive streak resets on new wave; history persists
+  ---
+  duration_ms: 0.471162
+  type: 'test'
+  ...
+# Subtest: standard mode never uses adaptive counterfire
+ok 58 - standard mode never uses adaptive counterfire
+  ---
+  duration_ms: 0.214334
+  type: 'test'
+  ...
+# Subtest: both adaptive strategies win; mixed route preserves more hull
+ok 59 - both adaptive strategies win; mixed route preserves more hull
+  ---
+  duration_ms: 1.335558
+  type: 'test'
+  ...
+# Subtest: replay round-trip restores all state including telemetry and rewards
+ok 60 - replay round-trip restores all state including telemetry and rewards
+  ---
+  duration_ms: 2.470893
+  type: 'test'
+  ...
+# Subtest: bad replay is rejected atomically and successful restore notifies once
+ok 61 - bad replay is rejected atomically and successful restore notifies once
+  ---
+  duration_ms: 0.804716
+  type: 'test'
+  ...
+# Subtest: invalid action never appears in export; export is isolated from state
+ok 62 - invalid action never appears in export; export is isolated from state
+  ---
+  duration_ms: 0.354625
+  type: 'test'
+  ...
+# Subtest: defeat replays exactly; terminal actions are rejected
+ok 63 - defeat replays exactly; terminal actions are rejected
+  ---
+  duration_ms: 0.764504
+  type: 'test'
+  ...
+# Subtest: 120 seeded adaptive runs preserve resource bounds and replay equivalence
+ok 64 - 120 seeded adaptive runs preserve resource bounds and replay equivalence
+  ---
+  duration_ms: 105.351336
+  type: 'test'
+  ...
+# assault: 19 hull / 15 actions
+# engineer: 20 hull / 18 actions
+# bulwark: 29 hull / 19 actions
+# Subtest: five-wave expedition is isolated from legacy modes
+ok 65 - five-wave expedition is isolated from legacy modes
+  ---
+  duration_ms: 1.499395
+  type: 'test'
+  ...
+# Subtest: first reward installs exactly one module; premature or incorrect selections fail
+ok 66 - first reward installs exactly one module; premature or incorrect selections fail
+  ---
+  duration_ms: 2.685677
+  type: 'test'
+  ...
+# Subtest: cooldown prevents repeated module activation and expires after two other turns
+ok 67 - cooldown prevents repeated module activation and expires after two other turns
+  ---
+  duration_ms: 0.901502
+  type: 'test'
+  ...
+# Subtest: warden fortifies, armor absorbs damage before hull and caps at twelve
+ok 68 - warden fortifies, armor absorbs damage before hull and caps at twelve
+  ---
+  duration_ms: 0.43652
+  type: 'test'
+  ...
+# Subtest: armor can prevent otherwise lethal damage
+ok 69 - armor can prevent otherwise lethal damage
+  ---
+  duration_ms: 0.399904
+  type: 'test'
+  ...
+# Subtest: reaver jam suppresses energy regeneration and drains energy
+ok 70 - reaver jam suppresses energy regeneration and drains energy
+  ---
+  duration_ms: 0.310769
+  type: 'test'
+  ...
+# Subtest: engineer healing and energy restoration respect resource caps
+ok 71 - engineer healing and energy restoration respect resource caps
+  ---
+  duration_ms: 0.444352
+  type: 'test'
+  ...
+# Subtest: bulwark module blocks damage and deals damage
+ok 72 - bulwark module blocks damage and deals damage
+  ---
+  duration_ms: 0.276718
+  type: 'test'
+  ...
+# Subtest: module forecast matches actual outcome without mutating state
+ok 73 - module forecast matches actual outcome without mutating state
+  ---
+  duration_ms: 0.616481
+  type: 'test'
+  ...
+# Subtest: assault module: full expedition victory and replay
+ok 74 - assault module: full expedition victory and replay
+  ---
+  duration_ms: 3.24398
+  type: 'test'
+  ...
+# Subtest: engineer module: full expedition victory and replay
+ok 75 - engineer module: full expedition victory and replay
+  ---
+  duration_ms: 1.218301
+  type: 'test'
+  ...
+# Subtest: bulwark module: full expedition victory and replay
+ok 76 - bulwark module: full expedition victory and replay
+  ---
+  duration_ms: 1.090287
+  type: 'test'
+  ...
+# Subtest: legacy replay cannot switch to expedition rules by editing mode
+ok 77 - legacy replay cannot switch to expedition rules by editing mode
+  ---
+  duration_ms: 0.247053
+  type: 'test'
+  ...
+# Subtest: seeded encounter generation is stable, varied and has periodic bosses
+ok 78 - seeded encounter generation is stable, varied and has periodic bosses
+  ---
+  duration_ms: 4.836476
+  type: 'test'
+  ...
+# Subtest: new modes have distinct wave counts and replay format
+ok 79 - new modes have distinct wave counts and replay format
+  ---
+  duration_ms: 0.542579
+  type: 'test'
+  ...
+# Subtest: invalid seeds fail atomically
+ok 80 - invalid seeds fail atomically
+  ---
+  duration_ms: 0.631955
+  type: 'test'
+  ...
+# Subtest: first reward is module then equipment or skill
+ok 81 - first reward is module then equipment or skill
+  ---
+  duration_ms: 1.067173
+  type: 'test'
+  ...
+# Subtest: equipment affects damage and defense without altering preview state
+ok 82 - equipment affects damage and defense without altering preview state
+  ---
+  duration_ms: 0.634168
+  type: 'test'
+  ...
+# Subtest: talents affect damage, mitigation, regeneration and lethal focus
+ok 83 - talents affect damage, mitigation, regeneration and lethal focus
+  ---
+  duration_ms: 0.404201
+  type: 'test'
+  ...
+# Subtest: talent rank capped and equipment cannot downgrade
+ok 84 - talent rank capped and equipment cannot downgrade
+  ---
+  duration_ms: 0.421196
+  type: 'test'
+  ...
+# Subtest: story branches change the next encounter and expire at next reward
+ok 85 - story branches change the next encounter and expire at next reward
+  ---
+  duration_ms: 0.471142
+  type: 'test'
+  ...
+# Subtest: salvage risk never kills and gear rank caps
+ok 86 - salvage risk never kills and gear rank caps
+  ---
+  duration_ms: 0.466325
+  type: 'test'
+  ...
+# Subtest: seventh clear ends Rogue but not Endless
+ok 87 - seventh clear ends Rogue but not Endless
+  ---
+  duration_ms: 0.431191
+  type: 'test'
+  ...
+# Subtest: replay of genuine seeded actions reproduces entire state
+ok 88 - replay of genuine seeded actions reproduces entire state
+  ---
+  duration_ms: 1.394948
+  type: 'test'
+  ...
+# Subtest: profile tracks best clear, deduplicates achievements, and rejects malformed records
+ok 89 - profile tracks best clear, deduplicates achievements, and rejects malformed records
+  ---
+  duration_ms: 0.335217
+  type: 'test'
+  ...
+# Subtest: profile save/load and storage failure fallback
+ok 90 - profile save/load and storage failure fallback
+  ---
+  duration_ms: 0.427676
+  type: 'test'
+  ...
+# Subtest: seed selects two distinct event types and branch effects
+ok 91 - seed selects two distinct event types and branch effects
+  ---
+  duration_ms: 0.387996
+  type: 'test'
+  ...
+# Subtest: rogue seed 42: complete recorded route
+ok 92 - rogue seed 42: complete recorded route
+  ---
+  duration_ms: 1.252613
+  type: 'test'
+  ...
+# Subtest: endless seed 42: complete recorded route
+ok 93 - endless seed 42: complete recorded route
+  ---
+  duration_ms: 1.935013
+  type: 'test'
+  ...
+# Subtest: rogue seed 12345: complete recorded route
+ok 94 - rogue seed 12345: complete recorded route
+  ---
+  duration_ms: 1.003566
+  type: 'test'
+  ...
+1..94
+# tests 94
+# suites 0
+# pass 94
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 989.912085

@@ -1,0 +1,15 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {Tutorial,LESSONS}=require('../src/arena-tutorial');const {W,H,STEP}=require('../src/arena-engine');
+function step(t,input,n=1){for(let i=0;i<n;i++){t.advance(STEP,input);t.game.events.length=0;}}
+function move(t){for(let i=0;i<240&&t.index===0;i++)step(t,{x:1});assert.equal(t.index,1);}
+function fire(t){for(let i=0;i<180&&t.index===1;i++)step(t,{fire:true,aimX:W/2+180,aimY:H/2});assert.equal(t.index,2);}
+function dash(t){step(t,{x:1,dash:true});for(let i=0;i<40&&t.index===2;i++)step(t,{x:1});assert.equal(t.index,3);}
+function pulse(t){step(t,{pulse:true});assert.equal(t.index,4);}
+test('tutorial begins independently with seven exercises and no dangerous enemy',()=>{const t=new Tutorial();assert.equal(LESSONS.length,7);assert.equal(t.index,0);assert.equal(t.game.enemies.length,0);assert.equal(t.game.practiceIdle,true);assert.equal(t.game.walls.length,0);});
+test('movement must enter beacon; shots cannot skip movement',()=>{const t=new Tutorial();step(t,{fire:true,dash:true,pulse:true},120);assert.equal(t.index,0);assert.equal(t.game.shots,0);move(t);});
+test('aiming must land a real projectile hit',()=>{const t=new Tutorial();move(t);step(t,{fire:true,aimX:W/2,aimY:H/2-150},80);assert.equal(t.index,1);fire(t);});
+test('dash requires an actual dash displacement',()=>{const t=new Tutorial();move(t);fire(t);step(t,{x:1},100);assert.equal(t.index,2);dash(t);});
+test('EMP must hit the target; shooting cannot bypass it',()=>{const t=new Tutorial();move(t);fire(t);dash(t);step(t,{fire:true},100);assert.equal(t.index,3);pulse(t);});
+test('camera choice only advances the camera lesson',()=>{const t=new Tutorial();assert.equal(t.cameraChanged('overview'),false);move(t);fire(t);dash(t);pulse(t);assert.equal(t.cameraChanged('follow'),false);assert.equal(t.cameraChanged('overview'),true);assert.equal(t.index,5);});
+test('live combat defeat can be retried at the same lesson',()=>{const t=new Tutorial();move(t);fire(t);dash(t);pulse(t);t.cameraChanged('lead');t.game.hurt(120);assert.equal(t.game.phase,'defeat');assert.equal(t.retry(),true);assert.equal(t.index,5);assert.equal(t.game.p.hp,120);assert.equal(t.game.phase,'combat');});
+test('complete all seven steps using real simulation and upgrade gating',()=>{const t=new Tutorial();move(t);fire(t);dash(t);pulse(t);t.cameraChanged('lead');assert.equal(t.choose('power'),false);for(let i=0;i<500&&t.index===5;i++){const e=t.game.enemies[0];step(t,{fire:true,aimX:e.x,aimY:e.y});}assert.equal(t.index,6);assert.equal(t.choose('invalid'),false);assert.equal(t.choose('power'),true);assert.equal(t.game.p.damage,25);assert.equal(t.completed,true);assert.equal(t.choose('repair'),false);assert.equal(t.retry(),false);});
+test('idle training space cannot clear a wave and reset restores mission rules',()=>{const t=new Tutorial();step(t,{},120);assert.equal(t.game.phase,'combat');assert.equal(t.game.enemies.length,0);t.game.reset(42);assert.equal(t.game.practiceIdle,false);assert.equal(t.game.enemies.length,4);});

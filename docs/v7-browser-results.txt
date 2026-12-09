@@ -1,0 +1,2 @@
+PASS: seven practical exercises, completion, fresh mission, repeat, retry, skip, mobile layout, zero browser errors. Desktop input only.
+PASS: start, keyboard movement/minimap, dash, EMP, pointer firing, four camera modes, pause, resume, seed restart, mobile layout, zero page errors. Desktop keyboard/mouse controls only.
