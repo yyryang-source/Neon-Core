@@ -1,6 +1,7 @@
 extends SceneTree
 const Tactical=preload("res://scripts/tactical.gd")
 const Arena=preload("res://scripts/arena.gd")
+const Profile=preload("res://scripts/profile.gd")
 var checks:=0
 var failures:=0
 func check(ok: bool,message: String) -> void:
@@ -45,12 +46,46 @@ func run() -> void:
 	check(a.player is CharacterBody2D,"native player body")
 	check(a.camera is Camera2D,"native camera")
 	check(not a.walls.is_empty(),"seeded obstacles")
+	var arena_fixtures: Array=JSON.parse_string(FileAccess.get_file_as_string("res://tests/arena_legacy.json"))
+	for fixture in arena_fixtures:
+		a.reset(int(fixture.seed))
+		check(a.walls.size()==fixture.walls.size(),"legacy obstacle count")
+		for j in range(mini(a.walls.size(),fixture.walls.size())):
+			var r: Dictionary=fixture.walls[j]
+			check(a.walls[j]==Rect2(r.x,r.y,r.w,r.h),"legacy obstacle position")
+		check(a.rng_state==int(fixture.rng),"legacy spawn RNG state")
+		for j in range(a.enemies.size()):
+			var expected_enemy: Dictionary=fixture.enemy[j]
+			check(a.enemies[j].kind==expected_enemy.type and a.enemies[j].position.distance_to(Vector2(expected_enemy.x,expected_enemy.y))<0.001,"legacy enemy spawn")
+	a.reset(42,1,"siege","heavy")
 	var saved:=a.checkpoint.duplicate(true)
 	check(a.restore_checkpoint(saved),"valid checkpoint restored")
 	check(a.weapon=="siege" and a.armor=="heavy" and a.seed_value==42,"checkpoint identity")
 	var invalid:=saved.duplicate(true)
 	invalid.wave=99
 	check(not a.restore_checkpoint(invalid),"malformed checkpoint rejected")
+	invalid=saved.duplicate(true)
+	invalid.enemies[0].x=-100
+	var before:=a.checkpoint.duplicate(true)
+	check(not a.restore_checkpoint(invalid),"invalid spawn rejected before mutation")
+	check(a.checkpoint==before and a.player.health==140 and a.seed_value==42,"failed restore leaves state intact")
+	a.player.velocity=Vector2(10,-20)
+	a.dash_cd=0.6
+	a.fire_cd=0.1
+	a.pulse_cd=2.5
+	a.capture_checkpoint()
+	check(a.restore_checkpoint(a.checkpoint.duplicate(true)),"extended wave state restored")
+	check(a.player.velocity==Vector2(10,-20) and is_equal_approx(a.dash_cd,0.6) and is_equal_approx(a.fire_cd,0.1) and is_equal_approx(a.pulse_cd,2.5),"velocity and cooldown parity")
+	var profile: Dictionary={}
+	t.reset("endless",42)
+	t.state.stats.wavesCleared=10
+	t.state.stats.actions.burst=3
+	t.state.campaign.gear.weapon=3
+	t.state.campaign.talents.utility=2
+	profile=Profile.update(profile,t.state)
+	for key in ["first","endless","overdrive","gear","talent"]: check(key in profile.achievements,"profile unlock "+key)
+	check(profile.best.endless.waves==10,"profile best wave record")
+	check(Profile.update(profile,t.state)==profile,"profile updates idempotently")
 	a.start_tutorial()
 	check(a.lesson==0 and a.enemies.is_empty(),"training isolated")
 	check(a.checkpoint.is_empty(),"training not checkpointed")

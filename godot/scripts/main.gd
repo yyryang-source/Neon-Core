@@ -3,6 +3,11 @@ extends Node
 const Arena = preload("res://scripts/arena.gd")
 const Tactical = preload("res://scripts/tactical.gd")
 const CHECKPOINT := "user://neon_checkpoint.json"
+const Profile = preload("res://scripts/profile.gd")
+const Minimap = preload("res://scripts/minimap.gd")
+const TouchPad = preload("res://scripts/touch_pad.gd")
+const PROFILE_PATH := "user://neon_tactical_profile.json"
+const ARENA_RECORD := "user://neon_arena_record.json"
 const PREFS := "user://neon_preferences.json"
 var arena: Arena
 var tactical := Tactical.new()
@@ -23,6 +28,9 @@ var music_on := false
 var shake_on := true
 var menu_return := "home"
 var audio: AudioStreamPlayer
+var music: AudioStreamPlayer
+var tones: Dictionary={}
+var profile: Dictionary={}
 var last_phase := ""
 var prefs: Dictionary = {}
 func _ready() -> void:
@@ -44,8 +52,42 @@ func _ready() -> void:
 	shake_on=prefs.get("shake",true)==true
 	audio=AudioStreamPlayer.new()
 	add_child(audio)
+	music=AudioStreamPlayer.new()
+	music.volume_db=-26
+	add_child(music)
+	for key in ["shot","hit","hurt","dash","pulse","boss","death"]:
+		tones[key]=make_tone(float({"shot":680,"hit":440,"hurt":130,"dash":310,"pulse":190,"boss":90,"death":250}[key]),0.12)
+	profile=read_json(PROFILE_PATH)
+	refresh_music()
 	tactical.changed.connect(render_tactical)
 	home()
+func make_tone(frequency: float,duration: float,loop: bool=false) -> AudioStreamWAV:
+	var stream:=AudioStreamWAV.new()
+	stream.format=AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate=22050
+	var count:=int(duration*stream.mix_rate)
+	var samples:=PackedByteArray()
+	samples.resize(count*2)
+	for i in range(count):
+		var t:=float(i)/stream.mix_rate
+		var envelope:=minf(1.0,t*60.0)*maxf(0.0,1.0-t/duration)
+		var value:=int(7000*envelope*(sin(TAU*frequency*t)+0.18*sin(TAU*frequency*2*t)))
+		samples.encode_s16(i*2,value)
+	stream.data=samples
+	if loop:
+		stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+		stream.loop_begin=0
+		stream.loop_end=count
+	return stream
+func refresh_music() -> void:
+	if music_on:
+		if music.stream==null: music.stream=make_tone(55.0,4.0,true)
+		if not music.playing: music.play()
+	else: music.stop()
+func on_effect(kind: String,_pos: Vector2,_value: int) -> void:
+	if sound_on and tones.has(kind):
+		audio.stream=tones[kind]
+		audio.play()
 func read_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path): return {}
 	var value: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -105,6 +147,7 @@ func button(value: String,action: Callable,disabled: bool=false) -> Button:
 	b.disabled=disabled
 	b.pressed.connect(action)
 	panel.add_child(b)
+	if not disabled and get_viewport().gui_get_focus_owner()==null: b.call_deferred("grab_focus")
 	return b
 func select(values: Array,selected: int,action: Callable) -> OptionButton:
 	var o:=OptionButton.new()
@@ -122,6 +165,8 @@ func home() -> void:
 	remove_arena()
 	screen="home"
 	box("NEON CORE", "Native Godot migration · Arena Operations / Tactical Survival")
+	var record:=read_json(ARENA_RECORD)
+	label("Arena records · %d victories / %d best kills" % [record.get("victories",0),record.get("bestKills",0)],16)
 	button("Launch Arena · Wave %d" % mission,launch)
 	button("Start Flight Training",training)
 	button("Continue checkpoint",resume_checkpoint,read_json(CHECKPOINT).is_empty())
@@ -148,8 +193,13 @@ func new_arena() -> void:
 	arena=Arena.new()
 	add_child(arena)
 	arena.changed.connect(arena_changed)
+	arena.effect.connect(on_effect)
+	arena.shake_enabled=shake_on
 	arena.finished.connect(func(_outcome):
-		if arena.lesson<0: clear_checkpoint())
+		if arena.lesson<0:
+			clear_checkpoint()
+			var record:=read_json(ARENA_RECORD)
+			write_json(ARENA_RECORD,{"victories":int(record.get("victories",0))+(1 if _outcome=="victory" else 0),"bestKills":maxi(int(record.get("bestKills",0)),arena.kills)}))
 func launch() -> void:
 	screen="arena"
 	new_arena()
@@ -157,6 +207,9 @@ func launch() -> void:
 	arena.set_camera(camera_mode)
 	write_json(CHECKPOINT,arena.checkpoint)
 	arena_changed()
+func launch_from_training() -> void:
+	mission=1
+	launch()
 func training() -> void:
 	screen="arena"
 	new_arena()
@@ -210,8 +263,16 @@ func arena_changed() -> void:
 			row.add_child(retry)
 			var skip:=Button.new()
 			skip.text="Skip tutorial"
-			skip.pressed.connect(launch)
+			skip.pressed.connect(launch_from_training)
 			row.add_child(skip)
+		var mini:=Minimap.new()
+		mini.arena=arena
+		mini.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		mini.offset_left=-174
+		mini.offset_right=-12
+		mini.offset_top=104
+		mini.offset_bottom=212
+		ui.add_child(mini)
 		if DisplayServer.is_touchscreen_available(): build_touch()
 		update_hud()
 	elif arena.phase=="reward":
@@ -224,7 +285,7 @@ func arena_changed() -> void:
 			button("Armor weave · +8% mitigation",func(): arena.reward("armorGear"),arena.armor_rank>=2)
 	elif arena.phase=="training_complete":
 		box("FLIGHT TRAINING COMPLETE","All seven exercises completed. Training upgrades do not carry into the campaign.")
-		button("Launch mission",launch)
+		button("Launch mission",launch_from_training)
 		button("Repeat training",training)
 		button("Main menu",home)
 	else:
@@ -233,27 +294,31 @@ func arena_changed() -> void:
 		else: button("Play again",launch)
 		button("Main menu",home)
 func build_touch() -> void:
+	for i in range(2):
+		var pad:=TouchPad.new()
+		pad.caption="MOVE" if i==0 else "AIM / FIRE"
+		pad.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT if i==0 else Control.PRESET_BOTTOM_RIGHT)
+		pad.offset_left=12 if i==0 else -156
+		pad.offset_right=156 if i==0 else -12
+		pad.offset_top=-156
+		pad.offset_bottom=-12
+		if i==0: pad.changed.connect(func(v): arena.touch_move=v)
+		else: pad.changed.connect(func(v): arena.touch_aim=v; arena.touch_fire=v.length()>0.01)
+		ui.add_child(pad)
 	var bottom:=HBoxContainer.new()
-	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_top=-90
+	bottom.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	bottom.offset_left=-110
+	bottom.offset_right=110
+	bottom.offset_top=-72
+	bottom.offset_bottom=-12
 	ui.add_child(bottom)
-	for entry in [["↑",Vector2.UP],["←",Vector2.LEFT],["↓",Vector2.DOWN],["→",Vector2.RIGHT]]:
-		var b:=Button.new()
-		b.text=entry[0]
-		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		b.button_down.connect(func(): arena.touch_move=entry[1])
-		b.button_up.connect(func(): arena.touch_move=Vector2.ZERO)
-		bottom.add_child(b)
-	for key in ["Fire","Dash","EMP"]:
+	for key in ["Dash","EMP"]:
 		var b:=Button.new()
 		b.text=key
 		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		b.button_down.connect(func():
-			if key=="Fire": arena.touch_fire=true
-			elif key=="Dash": arena.touch_dash=true
+			if key=="Dash": arena.touch_dash=true
 			else: arena.touch_pulse=true)
-		b.button_up.connect(func():
-			if key=="Fire": arena.touch_fire=false)
 		bottom.add_child(b)
 func update_hud() -> void:
 	if not is_instance_valid(hud) or not is_instance_valid(arena): return
@@ -264,7 +329,10 @@ func pause_menu() -> void:
 	if not is_instance_valid(arena): return
 	arena.frozen=true
 	arena.touch_move=Vector2.ZERO
+	arena.touch_aim=Vector2.ZERO
 	arena.touch_fire=false
+	arena.touch_dash=false
+	arena.touch_pulse=false
 	screen="pause"
 	box("MISSION PAUSED","Simulation is frozen.")
 	button("Resume",resume_play)
@@ -291,7 +359,22 @@ func settings(origin: String) -> void:
 		camera_mode=i
 		if is_instance_valid(arena): arena.set_camera(i)
 		save_prefs())
-	button("Restore default camera",func(): camera_mode=0; save_prefs(); settings(origin))
+	button("Sound effects: "+("on" if sound_on else "off"),func(): sound_on=not sound_on; save_prefs(); settings(origin))
+	button("Ambient music: "+("on" if music_on else "off"),func(): music_on=not music_on; refresh_music(); save_prefs(); settings(origin))
+	button("Camera shake and particles: "+("on" if shake_on else "off"),func():
+		shake_on=not shake_on
+		if is_instance_valid(arena): arena.shake_enabled=shake_on
+		save_prefs()
+		settings(origin))
+	button("Restore defaults",func():
+		camera_mode=0
+		sound_on=false
+		music_on=false
+		shake_on=true
+		if is_instance_valid(arena): arena.set_camera(camera_mode); arena.shake_enabled=true
+		refresh_music()
+		save_prefs()
+		settings(origin))
 	button("Back",func():
 		if origin=="pause": pause_menu()
 		else: home())
@@ -306,8 +389,19 @@ func tactical_menu() -> void:
 	remove_arena()
 	screen="tactical_menu"
 	box("TACTICAL SURVIVAL","Read enemy intent, choose an action, and upgrade between waves.")
+	var seed_edit:=SpinBox.new()
+	seed_edit.min_value=0
+	seed_edit.max_value=4294967295
+	seed_edit.value=seed_num
+	seed_edit.value_changed.connect(func(v): seed_num=int(v))
+	panel.add_child(seed_edit)
+	button("New sector seed",func(): seed_num=randi(); tactical_menu())
+	label("Achievements · %d / 8" % profile.get("achievements",[]).size())
+	for id in profile.get("achievements",[]):
+		if Profile.LABELS.has(id): label(Profile.LABELS[id],14)
 	for mode in Tactical.MODES:
-		button(mode.capitalize(),func(): start_tactical(mode))
+		var best: Dictionary=profile.get("best",{}).get(mode,{})
+		button(mode.capitalize()+(" · best %d waves" % best.waves if not best.is_empty() else ""),func(): start_tactical(mode))
 	button("Back",home)
 func start_tactical(mode: String) -> void:
 	screen="tactical"
@@ -316,6 +410,8 @@ func start_tactical(mode: String) -> void:
 func render_tactical() -> void:
 	if screen!="tactical" or tactical.state.is_empty(): return
 	var s: Dictionary=tactical.state
+	profile=Profile.update(profile,s)
+	write_json(PROFILE_PATH,profile)
 	var p: Dictionary=s.player
 	var e: Dictionary=s.enemy
 	box("TACTICAL · "+s.mode.to_upper(), "Wave %d / %s · Turn %d · Seed %d" % [s.wave+1,"∞" if tactical.count(s.mode)<0 else str(tactical.count(s.mode)),s.turn+1,s.seed])
@@ -341,9 +437,27 @@ func render_tactical() -> void:
 	button("Restore replay",func(): tactical.load_replay(read_json("user://neon_replay.json")))
 	button("Restart",func(): start_tactical(tactical_mode))
 	button("Main menu",home)
+var pad_start_held := false
 func _process(_dt: float) -> void:
 	if screen=="arena": update_hud()
+	var pads:=Input.get_connected_joypads()
+	var pressed: bool=not pads.is_empty() and Input.is_joy_button_pressed(pads[0],JOY_BUTTON_START)
+	if pressed and not pad_start_held:
+		if screen=="arena": pause_menu()
+		elif screen=="pause": resume_play()
+	pad_start_held=pressed
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and screen=="tactical":
+		if event.keycode==KEY_R:
+			start_tactical(tactical_mode)
+			return
+		var index: int=event.keycode-KEY_1
+		if index>=0 and index<7:
+			if tactical.state.phase=="combat": tactical.act(Tactical.ACTION_LABELS.keys()[index])
+			elif tactical.state.phase=="reward":
+				var options:=tactical.rewards(tactical.state).keys()
+				if index<options.size(): tactical.choose(options[index])
+			return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 		match screen:
 			"arena": pause_menu()
