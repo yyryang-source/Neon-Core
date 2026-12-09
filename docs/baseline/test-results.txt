@@ -57,7 +57,7 @@ ok 9 - enemy strategies differ and reset their turn index
 # Subtest: defeat is terminal; restart resets all state
 ok 10 - defeat is terminal; restart resets all state
   ---
-  duration_ms: 0.511525
+  duration_ms: 0.513055
   type: 'test'
   ...
 # Subtest: observer sees successful state changes only; snapshot isolated
