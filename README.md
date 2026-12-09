@@ -100,3 +100,7 @@ V7 adds guided training with the same AI-assisted development provenance. Verify
 V8 continues the AI-assisted prototype; verify with `node --test tests/*.test.js` and `python tests/menu_browser_check.py`. Settings persistence was tested through a controlled storage adapter; real deployed-origin persistence and human usability remain unverified.
 
 V9 continues the AI-assisted prototype. Human usability, physical-controller compatibility, deployed-origin storage and external CI results must be evaluated separately.
+
+## Final acceptance (V9 RC2)
+
+The release is feature-frozen. RC2 fixes narrow-screen overflow reported by GitHub Actions and verifies both standalone builds. See [release gate](docs/final-acceptance.md) for the exact local results, remaining hardware/public-host gates and reproducible manual checks. CI now includes 42 tactical mode/viewport combinations and a real HTTP-origin reload test; the latter must run on CI, not a simulated storage adapter.
