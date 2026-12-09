@@ -1,44 +1,58 @@
-# Neon Core — Tactical Survival V4.0
+# Neon Core — Tactical Survival V5.0
 
-An offline, browser-based tactical combat prototype for ECS 179. Survive three or five enemy waves by managing hull, energy and focus. No external assets or runtime dependencies.
+An offline, browser-based tactical combat prototype for ECS 179. Survive three, five, seven or endless enemy waves by managing hull, energy and focus. Each enemy announces its next move; select an action, inspect its forecast, and choose a persistent upgrade after each victory. No external assets or runtime dependencies.
 
 ## Play
 
-Open [play.html](play.html) in a modern browser (download first if viewing on GitHub), or open index.html with the repository files present. Use keys 1–6 for normal actions, 7 for the installed module, 1–3 for rewards, and R to restart. Hover or focus a legal action for an exact forecast.
+Open `index.html` in a modern browser, or download the self-contained [play.html](play.html). Keys 1–7 perform actions; 1–3 select upgrades; R restarts. Changing difficulty restarts the mission. In Rogue/Endless, enter a seed or choose New sector for a fresh run. Hover or keyboard-focus an enabled action to see the full forecast; each enabled action also shows its projected hull and energy, including on touch devices. Training, Standard and Expert retain the V2 rules. Adaptive adds an opponent that reacts to repeated actions. The four original modes are deterministic. Strikes and successful blocks build focus; Overdrive consumes three focus for 14 damage. The final boss changes its attack pattern at half health, starting on the following turn.
 
-Training, Standard and Expert retain the V2 rules. Adaptive telegraphs countermeasures to repeated actions. Expedition adds five waves, two enemy mechanics and three combat modules.
+## What's new in V5 — Rogue Sector
 
-## V4 — Expedition
+- Seven-wave seeded Rogue Sector and Endless survival, with a boss every seventh wave.
+- Two equipment slots (Common, Rare, Epic), three talent tracks with two ranks, and service-station recovery.
+- Two seeded inter-sector story events, each with three choices and meaningful consequences.
+- Hit particles, floating damage/healing numbers, optional synthesized audio, reduced-motion support.
+- Eight local achievements and per-mode records; seed-aware replay format V5, preserving V3/V4 compatibility.
+- [V5 evaluation](docs/v5-evaluation.md), [63 unit tests](docs/v5-test-results.txt), [four browser checks](docs/v5-browser-results.txt), [verified routes](docs/v5-routes.jsonl).
+
+## What's new in V4 — Expedition
 
 - Five encounters: Scout Drone, Aegis Warden, Sentinel, Void Reaver, Core Titan. The Warden gains persistent armor and the Reaver jams energy regeneration.
-- Choose Assault, Engineer or Bulwark after the first wave. Each unlocks a distinct active skill with a two-action cooldown; later rewards carry between waves.
-- Existing four modes retain their rules and version-3 replay format; Expedition uses version-4 replays.
-- [V4 gameplay evaluation](docs/v4-evaluation.md), [test summary](docs/v4-test-results.txt), [browser checks](docs/v4-browser-results.txt), and [winning routes](tests/v4.test.js).
+- Choose an Assault, Engineer, or Bulwark module after the first wave. Each unlocks a different active skill (key 7) with a two-action cooldown; later waves offer the original persistent upgrades.
+- The original four modes retain their rules and version-3 replay format; Expedition uses version-4 replays.
+- [V4 gameplay evaluation](docs/v4-evaluation.md), [46 unit tests](docs/v4-test-results.txt), [browser acceptance](docs/v4-browser-results.txt), and [winning routes](tests/v4.test.js).
 
-## V3 — Adaptive and replay
+## What's new in V3
 
-- Opponents react to two consecutive identical actions; responses are based only on committed history and reset between waves.
-- Versioned JSON replay export/import reconstructs the mission from accepted commands, rejecting invalid records atomically.
-- Forecast toggle supports comparison of information-rich versus intent-only play.
-- [V3 evaluation](docs/v3-evaluation.md), [unit results](docs/v3-test-results.txt), [browser results](docs/v3-browser-results.txt).
+- Adaptive difficulty: two consecutive identical actions can trigger announced counterfire, resource drain, or repair; the reaction is based only on committed history and resets between waves.
+- Versioned JSON replay export/import reconstructs the mission from accepted commands. Invalid or out-of-order commands are rejected without changing the current game.
+- Forecast toggle enables a repeatable comparison of information-rich versus intent-only play. Existing forecasts remain enabled by default.
+- [V3 technical evaluation](docs/v3-evaluation.md), [33 unit tests](docs/v3-test-results.txt), and [browser acceptance](docs/v3-browser-results.txt).
+
+## What's new in V2
+
+- Focus/Overdrive resource loop, distinct enemy attack, repair and drain intents, and a two-phase final boss.
+- Three difficulty settings and run telemetry (waves cleared, damage received, blocked damage and Overdrive usage).
+- Shared pure transaction resolver for accurate forecasts and committed turns, preserving announced enemy intent even when the boss crosses its phase threshold mid-turn.
+- Keyboard controls, visible focus indicators, touch-visible forecasts, responsive layout and reduced-motion support.
 
 ## Evidence map
 
-| Candidate competency | Implementation | Evaluation |
+| Candidate competency | Inspect | Evaluation |
 | --- | --- | --- |
-| Game Systems | [actions](src/actions.js), [game](src/game.js) | Combat modules, armor, jam, focus, upgrades and five-wave campaign. |
-| System Interrelations | [game](src/game.js), [V4 tests](tests/v4.test.js) | Cooldown, armor before lethal checks, resource boundaries, replay and persistence. |
-| Design Patterns | [actions](src/actions.js), [game](src/game.js), [UI](src/ui.js) | Command-like actions, Strategy policies, Observer notifications, pure transaction resolver. |
-| Interaction Loops | [UI](src/ui.js), [index](index.html), [browser checks](tests/v4_browser_check.py) | Intent, forecast, action, feedback and progression; module choice and cooldown. |
+| Game Systems | [actions.js](src/actions.js), [game.js](src/game.js) | Focus cap, energy costs, enemy repair/drain, boss phase, difficulty and upgrades. |
+| System Interrelations | [game.js](src/game.js), [tests](tests/game.test.js) | Transaction ordering, lethal-hit priority, persistent focus/upgrades, preview/commit consistency, terminal states. |
+| Design Patterns | [actions.js](src/actions.js), [game.js](src/game.js), [ui.js](src/ui.js) | Command-like action objects, Strategy policies, Observer notifications and a shared pure resolver. |
+| Interaction Loops | [ui.js](src/ui.js), [index.html](index.html), [browser checks](tests/browser_check.py) | Intent → forecast → action → feedback → upgrade → next wave. |
 
-Earlier evidence: [V2 evaluation](docs/evaluation.md), [claim worksheet](docs/claim-worksheet.md), [V2 unit results](docs/test-results.txt), [V2 browser results](docs/browser-results.txt), [V2 winning routes](docs/solver-results.jsonl), and [V1 baseline](docs/baseline/).
+See [technical evaluation](docs/evaluation.md), [claim worksheet](docs/claim-worksheet.md), [unit test results](docs/test-results.txt), [browser results](docs/browser-results.txt), and [winning routes](docs/solver-results.jsonl). V1 test evidence is archived in `docs/baseline/`.
 
 ## Verification
 
-Node.js 18+: `node --test tests/game.test.js tests/v3.test.js tests/v4.test.js`.
-
-Optional browser checks: install Playwright and Chromium, then run `python tests/browser_check.py`, `python tests/v3_browser_check.py`, and `python tests/v4_browser_check.py`. Set CHROMIUM_PATH to use system Chromium. The optional solver is for the original three modes.
+- Node.js 18+: `node --test tests/game.test.js tests/v3.test.js tests/v4.test.js tests/v5.test.js`
+- Optional route search: `node tests/solver.js` (memory-intensive breadth-first search for the original three modes; Adaptive has two verified routes in `tests/v3.test.js`).
+- Optional browser acceptance: `python -m pip install playwright`, `python -m playwright install chromium`, then `python tests/browser_check.py` and `python tests/v3_browser_check.py` and `python tests/v4_browser_check.py` and `python tests/v5_browser_check.py`. Set `CHROMIUM_PATH` to use a system Chromium.
 
 ## Authorship
 
-The V1–V4 prototype, documentation and automated tests were developed with ChatGPT assistance. Automated verification is not evidence of independent student authorship or human playtesting. Follow course AI rules, make and evaluate your own changes, and disclose assistance accurately when claiming individual competencies.
+The V1–V5 prototype, documentation and automated tests were developed with ChatGPT assistance. The reported tests were actually executed in the generation environment; they are not evidence of independent student authorship or human playtesting. Review course AI rules, make and evaluate your own changes, and disclose assistance accurately before making any individual claim. No competency grade is guaranteed.

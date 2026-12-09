@@ -18,7 +18,7 @@
   });
   const waves=Object.freeze([{name:'Scout drone',kind:'drone',hp:15},{name:'Sentinel',kind:'sentinel',hp:23},{name:'Core titan',kind:'titan',hp:32}]);
   const rewards=Object.freeze({hull:{label:'Patch hull',detail:'Restore 10 hull and 2 energy.',apply:p=>{p.hp=cap(p.hp+10,p.maxHp);p.energy=cap(p.energy+2,p.maxEnergy);}},battery:{label:'Battery upgrade',detail:'Increase maximum energy by 2; refill.',apply:p=>{p.maxEnergy+=2;p.energy=p.maxEnergy;}},armor:{label:'Reinforce',detail:'Increase maximum hull by 5; restore 5.',apply:p=>{p.maxHp+=5;p.hp+=5;}}});
-  const modes=Object.freeze({standard:{label:'Standard',hp:36,energy:7,damageScale:1},expert:{label:'Expert',hp:30,energy:6,damageScale:1.2},training:{label:'Training',hp:44,energy:8,damageScale:.8},adaptive:{label:'Adaptive',hp:42,energy:8,damageScale:1},expedition:{label:'Expedition',hp:60,energy:9,damageScale:1}});
+  const modes=Object.freeze({standard:{label:'Standard',hp:36,energy:7,damageScale:1},expert:{label:'Expert',hp:30,energy:6,damageScale:1.2},training:{label:'Training',hp:44,energy:8,damageScale:.8},adaptive:{label:'Adaptive',hp:42,energy:8,damageScale:1},expedition:{label:'Expedition',hp:60,energy:9,damageScale:1},rogue:{label:'Rogue Sector',hp:70,energy:10,damageScale:1},endless:{label:'Endless',hp:70,energy:10,damageScale:1}});
   const expeditionWaves=Object.freeze([waves[0],{name:'Aegis warden',kind:'warden',hp:24},waves[1],{name:'Void reaver',kind:'reaver',hp:28},{...waves[2],hp:40}]);
   const modules=Object.freeze({
     assault:{label:'Assault / Rail Lance',detail:'Deal 13 damage and build 1 focus.',apply:s=>{s.enemy.hp-=13;s.player.focus=cap(s.player.focus+1,3);}},

@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import os
 root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text().replace('<link rel="stylesheet" href="style.css">','<style>'+ (root/'style.css').read_text()+'</style>')
-for name in ('actions','game','ui'):html=html.replace(f'<script src="src/{name}.js"></script>', '<script>'+ (root/f'src/{name}.js').read_text()+'</script>')
+for name in ('actions','campaign','profile','game','ui'):html=html.replace(f'<script src="src/{name}.js"></script>', '<script>'+ (root/f'src/{name}.js').read_text()+'</script>')
 with sync_playwright() as p:
     opts={'headless':True,'args':['--no-sandbox']}
     if os.environ.get('CHROMIUM_PATH'):opts['executable_path']=os.environ['CHROMIUM_PATH']
